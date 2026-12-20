@@ -8,7 +8,10 @@ import AdminWorkspace from './admin.jsx'
 const seedProducts = []
 const demoProductNames = new Set(['The Creator Toolkit','Studio Preset Collection','The Business Planner','Motion Design Essentials','Modern CV Templates','Digital Marketing Field Guide'])
 const readProducts = () => { try { const saved = JSON.parse(localStorage.getItem('bs_products') || '[]'); return Array.isArray(saved) ? saved.filter(p => !demoProductNames.has(p.name)) : [] } catch { return [] } }
-const currencySymbols = { USD:'
+const currencySymbols = { USD:'$', EUR:'€', NGN:'₦', JPY:'¥' }
+const money = (n,currency='NGN') => (currencySymbols[currency]||'₦') + Number(n||0).toLocaleString('en-US')
+const resetOldDemoData = () => { try { if(localStorage.getItem('bs_empty_catalog_reset_v3')!=='done') { localStorage.removeItem('bs_products'); localStorage.removeItem('bs_orders'); localStorage.setItem('bs_empty_catalog_reset_v3','done') } } catch {} }
+const readProducts = () => { resetOldDemoData(); try { const saved=JSON.parse(localStorage.getItem('bs_products')||'[]'); return Array.isArray(saved)?saved:[] } catch { return [] } }
 const categories = ['All collections', 'Creative', 'Photography', 'Business', 'Career']
 
 function Header() {
