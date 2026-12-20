@@ -7,7 +7,10 @@ const nav=[['Overview',LayoutDashboard],['Products',Boxes],['Categories',Tags],[
 const paymentCatalogue=['Bank Transfer','PayPal','Payoneer','Flutterwave','Paystack','Stripe','Apple Pay','Google Pay','Amazon Pay','Wise','Skrill','Neteller','Paga','OPay','PalmPay','Moniepoint','Remita','Interswitch','Verve','Visa','Mastercard','American Express','Discover','Cash App Pay','Venmo','Zelle','Alipay','WeChat Pay','UnionPay','Paytm','PhonePe','Razorpay','M-Pesa','Airtel Money','MTN MoMo','Tigo Pesa','Orange Money','EcoCash','Chipper Cash','Kuda','Revolut','Mercado Pago','PIX','iDEAL','Klarna','Afterpay','BLIK','Bancontact','SEPA Transfer','Bitcoin','USDT']
 const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value))
-const currencySymbols={USD:'
+const currencySymbols={USD:'$',EUR:'€',NGN:'₦',JPY:'¥'}
+const money=(n,currency='NGN')=>(currencySymbols[currency]||'₦')+Number(n||0).toLocaleString('en-US')
+const resetOldDemoData=()=>{try{if(localStorage.getItem('bs_empty_catalog_reset_v3')!=='done'){localStorage.removeItem('bs_products');localStorage.removeItem('bs_orders');localStorage.setItem('bs_empty_catalog_reset_v3','done')}}catch{}}
+const readProducts=()=>{resetOldDemoData();try{const v=JSON.parse(localStorage.getItem('bs_products')||'[]');return Array.isArray(v)?v:[]}catch{return []}}
 export default function AdminWorkspace(){
  const [active,setActive]=useState('Overview'),[mobile,setMobile]=useState(false)
  const [products,setProducts]=useState(()=>readProducts()),[categories,setCategories]=useState(()=>read('bs_categories',['Creative','Photography','Business','Career'])),[payments,setPayments]=useState(()=>read('bs_payments',['Bank Transfer'])),[channels,setChannels]=useState(()=>read('bs_channels',[{name:'WhatsApp',url:'https://wa.me/',enabled:true}])),[orders,setOrders]=useState(()=>read('bs_orders',[])),[promos,setPromos]=useState(()=>read('bs_promos',[])),[settings,setSettings]=useState(()=>read('bs_settings',{shopName:'BEST SELLER',tagline:'Good finds. Thoughtfully collected.',description:'A carefully selected place for digital resources, creative tools and useful things.',currency:'NGN'}))
