@@ -86,3 +86,36 @@ body{background:#f5f0e6;color:#29251f}
 .price-input{display:flex;gap:7px;min-width:0}
 .price-input select{width:104px;flex:0 0 104px}
 .price-input input{flex:1;min-width:0}
+
+
+/* BEST SELLER — original cool-lilac and berry visual identity */
+:root{--ink:#272431;--muted:#777383;--paper:#f1eff5;--line:#ded9e7;--olive:#65456f;--rust:#c45a78}
+body{background:#f1eff5;color:#272431}
+.catalog-header{background:#fbfaff;border-bottom-color:#e3deeb}
+.brand-name{color:#65456f}
+.contact-pill{background:#65456f;color:#fff;border-radius:12px}
+.offer-banner{background:linear-gradient(115deg,#e8e0f0 0%,#f4e6ec 100%);border-color:#d9cadd;box-shadow:none;border-radius:18px}
+.offer-kicker{color:#795b83}
+.offer-kicker i{background:#c45a78}
+.offer-banner h2{color:#302a38}
+.offer-banner p{color:#756d7c}
+.offer-side{border-left-color:#d7c8df;color:#806e89}
+.offer-side strong{color:#a84d70}
+.catalog-heading .eyebrow{color:#8a668f}
+.catalog-heading h1{color:#272431}
+.catalog-heading h1 em{color:#a84d70}
+.catalog-search{background:#fcfbff;border-color:#dcd6e5;border-radius:12px;box-shadow:0 3px 12px #33263e0a}
+.catalog-filters button{border-color:#d9d2e2;border-radius:12px;color:#625a6d;background:#faf9fd}
+.catalog-filters button.selected{background:#65456f;border-color:#65456f;color:#fff}
+.catalog-card{background:#fcfbff;border-color:#e1dce8;border-radius:16px;box-shadow:0 8px 24px #32283d0b}
+.catalog-media{border-bottom:3px solid #c45a78;background:#e6e0ec}
+.catalog-tag{background:#f3e7ef;color:#874866;border-radius:4px}
+.catalog-badges span{background:#f0edf5;border-color:#e0d9e8;color:#71667a;border-radius:5px}
+.catalog-price{color:#65456f}
+.preview-button{background:#eee9f3;border-color:#dcd5e4;color:#42384a;border-radius:9px}
+.buy-button{background:#65456f;border-color:#65456f;border-radius:9px}
+.catalog-footer{background:#292432;color:#f5f1f8}
+.catalog-footer .brand-name{color:#e6c7d7}
+.catalog-footer p,.catalog-footer a,.catalog-footer .footer-bottom{color:#c9c0d0}
+.empty-state{background:#faf9fd;border:1px dashed #d5cbdc;border-radius:18px;padding:48px 20px}
+@media(max-width:650px){.catalog-header{background:#fbfaff}.offer-banner{border-radius:15px}.catalog-filters button{border-radius:10px}.catalog-card{border-radius:14px}.catalog-media{border-bottom-color:#c45a78}.catalog-price{color:#65456f}.buy-button{background:#65456f}}
