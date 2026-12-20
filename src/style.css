@@ -82,3 +82,7 @@ body{background:#f5f0e6;color:#29251f}
  .buy-button small{font-size:8px}
  .catalog-tag{top:7px;left:7px;font-size:7px;padding:5px 6px}
 }
+
+.price-input{display:flex;gap:7px;min-width:0}
+.price-input select{width:104px;flex:0 0 104px}
+.price-input input{flex:1;min-width:0}
