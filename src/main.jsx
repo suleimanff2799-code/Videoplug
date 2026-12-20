@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Search, ShoppingBag, Menu, X, Play, Image as ImageIcon, SlidersHorizontal, ChevronDown, Check, ShieldCheck, Package, LayoutDashboard, Boxes, Tags, ClipboardList, CreditCard, MessageCircle, Megaphone, Settings, Users, LogOut, Plus, MoreHorizontal, Eye, Pencil, Trash2, TrendingUp, Clock3, CircleDollarSign } from 'lucide-react'
-import './style.css'\nimport AdminWorkspace from './admin.jsx'
+import './style.css'
+import AdminWorkspace from './admin.jsx'
 
 const seedProducts = [
   { id: 1, name: 'The Creator Toolkit', category: 'Creative', price: 8500, size: '1.8 GB', description: 'A considered collection of resources for creators who care about the details.', cover: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000&q=85', preview: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&q=85', tag: 'Bestseller', kind: 'image' },
