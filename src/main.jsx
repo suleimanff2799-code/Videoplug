@@ -12,7 +12,8 @@ const supabase=supabaseUrl&&supabaseKey?createClient(supabaseUrl,supabaseKey):nu
 const currencySymbols = { USD:'$', EUR:'€', NGN:'₦', JPY:'¥' }
 const money = (n,currency='NGN') => (currencySymbols[currency]||'₦') + Number(n||0).toLocaleString('en-US')
 const resetOldDemoData = () => { try { if(localStorage.getItem('bs_empty_catalog_reset_v3')!=='done') { localStorage.removeItem('bs_products'); localStorage.removeItem('bs_orders'); localStorage.setItem('bs_empty_catalog_reset_v3','done') } } catch {} }
-const readProducts = () => { resetOldDemoData(); try { const saved=JSON.parse(localStorage.getItem('bs_products')||'[]'); return Array.isArray(saved)?saved:[] } catch { return [] } }\nconst readPromotions = () => { try { const saved=JSON.parse(localStorage.getItem('bs_promos')||'[]'); return Array.isArray(saved)?saved:[] } catch { return [] } }
+const readProducts = () => { resetOldDemoData(); try { const saved=JSON.parse(localStorage.getItem('bs_products')||'[]'); return Array.isArray(saved)?saved:[] } catch { return [] } }
+const readPromotions = () => { try { const saved=JSON.parse(localStorage.getItem('bs_promos')||'[]'); return Array.isArray(saved)?saved:[] } catch { return [] } }
 const categories = ['All collections', 'Creative', 'Photography', 'Business', 'Career']
 
 function Header() {
@@ -62,7 +63,10 @@ function PaymentChoiceModal({product, close, onSelect}) {
   </div>
 }
 function Catalog() {
-  const [items] = useState(readProducts)\n  const [promotions] = useState(readPromotions)\n  const [clock,setClock] = useState(Date.now())\n  React.useEffect(()=>{const timer=setInterval(()=>setClock(Date.now()),1000);return()=>clearInterval(timer)},[])
+  const [items] = useState(readProducts)
+  const [promotions] = useState(readPromotions)
+  const [clock,setClock] = useState(Date.now())
+  React.useEffect(()=>{const timer=setInterval(()=>setClock(Date.now()),1000);return()=>clearInterval(timer)},[])
   const [query,setQuery] = useState('')
   const [filter,setFilter] = useState('All collections')
   const [preview,setPreview] = useState(null)
@@ -78,7 +82,13 @@ function Catalog() {
       (filter==='Offers' && (p.discount || p.originalPrice))
     return matchesText && matchesFilter && p.status!=='draft'
   }),[items,query,filter])
-  const livePromotion=promotions.find(p=>clock>=new Date(p.startAt||0).getTime()&&clock<new Date(p.endAt||0).getTime())\n  const upcomingPromotion=promotions.filter(p=>clock<new Date(p.startAt||0).getTime()&&new Date(p.endAt||0).getTime()>clock).sort((x,y)=>new Date(x.startAt)-new Date(y.startAt))[0]\n  const featuredPromotion=livePromotion||upcomingPromotion\n  const promotionProduct=featuredPromotion?items.find(p=>String(p.id)===String(featuredPromotion.productId)):null\n  const promotionTarget=featuredPromotion?(livePromotion?new Date(featuredPromotion.endAt).getTime():new Date(featuredPromotion.startAt).getTime()):0\n  const promotionRemaining=Math.max(0,promotionTarget-clock),promotionHours=String(Math.floor(promotionRemaining/3600000)).padStart(2,'0'),promotionMinutes=String(Math.floor(promotionRemaining%3600000/60000)).padStart(2,'0'),promotionSeconds=String(Math.floor(promotionRemaining%60000/1000)).padStart(2,'0')\n  const beginCheckout = product => { setPreview(null); setCheckout(product) }
+  const livePromotion=promotions.find(p=>clock>=new Date(p.startAt||0).getTime()&&clock<new Date(p.endAt||0).getTime())
+  const upcomingPromotion=promotions.filter(p=>clock<new Date(p.startAt||0).getTime()&&new Date(p.endAt||0).getTime()>clock).sort((x,y)=>new Date(x.startAt)-new Date(y.startAt))[0]
+  const featuredPromotion=livePromotion||upcomingPromotion
+  const promotionProduct=featuredPromotion?items.find(p=>String(p.id)===String(featuredPromotion.productId)):null
+  const promotionTarget=featuredPromotion?(livePromotion?new Date(featuredPromotion.endAt).getTime():new Date(featuredPromotion.startAt).getTime()):0
+  const promotionRemaining=Math.max(0,promotionTarget-clock),promotionHours=String(Math.floor(promotionRemaining/3600000)).padStart(2,'0'),promotionMinutes=String(Math.floor(promotionRemaining%3600000/60000)).padStart(2,'0'),promotionSeconds=String(Math.floor(promotionRemaining%60000/1000)).padStart(2,'0')
+  const beginCheckout = product => { setPreview(null); setCheckout(product) }
   const closeCheckout = () => setCheckout(null)
   const completeOrder = (product, method) => {
     const message = 'Hello! I would like to purchase "'+product.name+'" for '+money(product.price,product.currency)+'. Preferred payment method: '+method+'. Please send me the instructions to complete my order.'
@@ -102,7 +112,8 @@ function Catalog() {
   }
   return <><Header/><main className="catalog-page">
     {featuredPromotion&&promotionProduct&&<section className={"live-promotion shop-promotion "+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion"><div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"LIMITED-TIME PROMOTION":"COMING SOON"}</span><h2>{featuredPromotion.title}</h2><p>{promotionProduct.name}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>beginCheckout(promotionProduct)}>{livePromotion?"Shop promotion":"Preview featured product"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"PROMOTION ENDS IN":"PROMOTION STARTS IN"}</small><strong>{promotionHours}:{promotionMinutes}:{promotionSeconds}</strong><span>HOURS&nbsp;&nbsp; MIN&nbsp;&nbsp; SEC</span></div></section>}
-    <section className="offer-banner"><div><span className="offer-kicker"><i/> THE BEST SELLER EDIT</span><h2>Explore the latest collections</h2><p>Find useful digital products and choose your next favourite.</p></div><div className="offer-side"><span>FRESH FINDS</span><strong>NEW<br/>DROPS</strong></div></section>\n    <section className="catalog-heading"><span className="eyebrow">THE COLLECTION</span><h1>Find your next <em>favourite.</em></h1></section>
+    <section className="offer-banner"><div><span className="offer-kicker"><i/> THE BEST SELLER EDIT</span><h2>Explore the latest collections</h2><p>Find useful digital products and choose your next favourite.</p></div><div className="offer-side"><span>FRESH FINDS</span><strong>NEW<br/>DROPS</strong></div></section>
+    <section className="catalog-heading"><span className="eyebrow">THE COLLECTION</span><h1>Find your next <em>favourite.</em></h1></section>
     <div className="catalog-search-wrap"><label htmlFor="catalog-search">Search collections</label><div className="catalog-search"><input id="catalog-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search collections..."/><Search size={21}/></div></div>
     <div className="catalog-filters">{filters.map(f=><button key={f} className={filter===f?'selected':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
     <div className="catalog-results"><span>{shown.length} products</span><span>Curated digital collections</span></div>
