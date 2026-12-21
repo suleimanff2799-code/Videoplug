@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Search, ShoppingBag, Menu, X, Play, Image as ImageIcon, SlidersHorizontal, ChevronDown, Check, ShieldCheck, Package, LayoutDashboard, Boxes, Tags, ClipboardList, CreditCard, MessageCircle, Megaphone, Settings, Users, LogOut, Plus, MoreHorizontal, Eye, Pencil, Trash2, TrendingUp, Clock3, CircleDollarSign } from 'lucide-react'
 import './style.css'
-import AdminWorkspace from './admin.jsx'
+import AdminWorkspace, { paymentVisuals } from './admin.jsx'
 const supabaseUrl=import.meta.env.VITE_SUPABASE_URL
 const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY
 const supabase=supabaseUrl&&supabaseKey?createClient(supabaseUrl,supabaseKey):null
@@ -43,15 +43,11 @@ function PreviewModal({product, close, onBuy}) {
   return <div className="modal-backdrop" onClick={close}><section className="preview-modal" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={close}><X size={19}/></button><img src={product.preview} alt={product.name + ' preview'}/><div className="preview-copy"><span className="eyebrow">{product.category} / PREVIEW</span><h2>{product.name}</h2><p>{product.description}</p><div className="preview-details"><span>Content size <b>{product.size}</b></span><strong>{money(product.price,product.currency)}</strong></div><button className="button button-dark full" type="button" onClick={()=>onBuy(product)}>Buy now <ArrowRight size={17}/></button></div></section></div>
 }
 function PaymentChoiceModal({product, close, onSelect}) {
-  const [methods] = useState(() => {
-    const allowed=['Venmo','Cash App','Apple Pay','Crypto','Binance','Gift Card','PayPal','Chime','Master card']
-    try {
-      const saved=JSON.parse(localStorage.getItem('bs_payments')||'[]')
-      return Array.isArray(saved)?allowed.filter(method=>saved.includes(method)):[]
-    } catch { return [] }
-  })
+  const allowed=['Venmo','Cash App','Apple Pay','Crypto','Binance','Gift Card','PayPal','Chime','Master card']
+  let saved=[]
+  try { saved=JSON.parse(localStorage.getItem('bs_payments')||'[]') } catch {}
+  const methods=Array.isArray(saved)?allowed.filter(method=>saved.includes(method)):[]
   if(!product) return null
-  const marks={'Venmo':'V','Cash App':'CA','Apple Pay':'Apple','Crypto':'BTC','Binance':'B','Gift Card':'GC','PayPal':'P','Chime':'C','Master card':'MC'}
   return <div className="checkout-backdrop" onClick={close}>
     <section className="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title" onClick={event=>event.stopPropagation()}>
       <button className="checkout-close" type="button" onClick={close} aria-label="Close payment options"><X size={19}/></button>
@@ -60,7 +56,7 @@ function PaymentChoiceModal({product, close, onSelect}) {
       <p className="checkout-product-name">{product.name}</p>
       <div className="checkout-product-total"><span>Order total</span><strong>{money(product.price,product.currency)}</strong></div>
       <div className="checkout-method-heading">AVAILABLE PAYMENT METHODS</div>
-      {methods.length ? <div className="checkout-method-list">{methods.map(method=><button type="button" className="checkout-method-option" key={method} onClick={()=>onSelect(product,method)}><span className="checkout-method-mark">{marks[method]}</span><span>{method}</span><ArrowRight size={17}/></button>)}</div> : <div className="checkout-no-methods">No payment methods are available right now. Please contact the store.</div>}
+      {methods.length ? <div className="checkout-method-list">{methods.map(method=>{const meta=paymentVisuals[method];return <button type="button" className="checkout-method-option" key={method} onClick={()=>onSelect(product,method)}><span className="payment-brand-icon checkout-brand-icon" style={{'--brand':meta.color,'--brand-ink':meta.ink}}>{meta.logo&&<img src={meta.logo} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display='none';e.currentTarget.parentElement.querySelector('.payment-icon-fallback').style.display='grid'}}/>}<span className="payment-icon-fallback" style={{display:meta.logo?'none':'grid'}}>{meta.fallback}</span></span><span>{method}</span><ArrowRight size={17}/></button>})}</div> : <div className="checkout-no-methods">No payment methods are available right now. Please contact the store.</div>}
       <p className="checkout-footnote">Selecting a method opens our Telegram chat with your order details ready to send.</p>
     </section>
   </div>
