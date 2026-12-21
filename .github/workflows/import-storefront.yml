@@ -3,20 +3,16 @@ name: Import BEST SELLER storefront
   push:
     branches:
       - integrate-claude-storefront-20261221
-    paths:
-      - .github/workflows/import-storefront.yml
 permissions:
   contents: write
 jobs:
   import-storefront:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out integration branch
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: integrate-claude-storefront-20261221
-      - name: Set up Python and Node
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
