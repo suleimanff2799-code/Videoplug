@@ -28,7 +28,7 @@ function Footer() {
 function ProductCard({p, onPreview, onBuy}) {
   return <article className="catalog-card">
     <button className="catalog-media" onClick={() => onPreview(p)} aria-label={'Preview '+p.name}>
-      <img src={p.cover} alt={p.name}/>
+      {p.coverType==='video'?<video src={p.cover} muted playsInline loop autoPlay preload="metadata" aria-label={p.name+' cover video'}/>:<img src={p.cover} alt={p.name}/>}
       {p.tag && <span className="catalog-tag">{p.tag}</span>}
     </button>
     <div className="catalog-card-body">
@@ -43,11 +43,7 @@ function PreviewModal({product, close, onBuy}) {
   if (!product) return null
   return <div className="modal-backdrop" onClick={close}><section className="preview-modal" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={close}><X size={19}/></button>{product.previewType==='video'?<video className="preview-media-video" src={product.preview} poster={product.cover||undefined} controls playsInline preload="metadata" aria-label={product.name+' video preview'}><source src={product.preview} type={/\.webm($|\?)/i.test(product.preview)?'video/webm':'video/mp4'}/>Your browser cannot play this video. Please use an MP4 encoded with H.264 or a WebM video.</video>:<img src={product.preview} alt={product.name + ' preview'}/>}<div className="preview-copy"><span className="eyebrow">{product.category} / PREVIEW</span><h2>{product.name}</h2><p>{product.description}</p><div className="preview-details"><span>Content size <b>{product.size}</b></span><strong>{money(product.price,product.currency)}</strong></div><button className="button button-dark full" type="button" onClick={()=>onBuy(product)}>Buy now <ArrowRight size={17}/></button></div></section></div>
 }
-function PaymentChoiceModal({product, close, onSelect}) {
-  const allowed=['Venmo','Cash App','Apple Pay','Crypto','Binance','Gift Card','PayPal','Chime','Master card']
-  let saved=[]
-  try { saved=JSON.parse(localStorage.getItem('bs_payments')||'[]') } catch {}
-  const methods=Array.isArray(saved)?allowed.filter(method=>saved.includes(method)):[]
+function PaymentChoiceModal({product, close, onSelect, methods}) {
   if(!product) return null
   return <div className="checkout-backdrop" onClick={close}>
     <section className="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title" onClick={event=>event.stopPropagation()}>
@@ -63,8 +59,11 @@ function PaymentChoiceModal({product, close, onSelect}) {
   </div>
 }
 function Catalog() {
-  const [items] = useState(readProducts)
-  const [promotions] = useState(readPromotions)
+  const [items,setItems] = useState([])
+  const [promotions,setPromotions] = useState([])
+  const [paymentMethods,setPaymentMethods] = useState([])
+  const [channels,setChannels] = useState([])
+  React.useEffect(()=>{let alive=true;supabase.from('storefront_config').select('data').eq('id',1).maybeSingle().then(({data,error})=>{if(!alive)return;if(error){console.error('Unable to load storefront data:',error.message);return}const config=data?.data||{};setItems(Array.isArray(config.products)?config.products:[]);setPromotions(Array.isArray(config.promos)?config.promos:[]);setPaymentMethods(Array.isArray(config.payments)?config.payments.filter(x=>paymentVisuals[x]):[]);setChannels(Array.isArray(config.channels)?config.channels.filter(x=>x&&x.enabled!==false&&x.url):[])});return()=>{alive=false}},[])
   const [clock,setClock] = useState(Date.now())
   React.useEffect(()=>{const timer=setInterval(()=>setClock(Date.now()),1000);return()=>clearInterval(timer)},[])
   const [query,setQuery] = useState('')
@@ -89,23 +88,11 @@ function Catalog() {
   const closeCheckout = () => setCheckout(null)
   const completeOrder = (product, method) => {
     const message = 'Hello! I would like to purchase "'+product.name+'" for '+money(product.price,product.currency)+'. Preferred payment method: '+method+'. Please send me the instructions to complete my order.'
-    let channels=[]
-    try { channels=JSON.parse(localStorage.getItem('bs_channels')||'[]') } catch {}
-    const telegramChannel=[...channels].reverse().find(channel=>{
-      if(!channel || channel.enabled===false || !channel.url) return false
-      try { const host=new URL(channel.url).hostname.toLowerCase().replace(/^www[.]/,''); return host==='t.me'||host==='telegram.me' } catch { return false }
-    })
-    const destination=(telegramChannel?.url||'https://t.me/Pink_panther2806').trim()
-    try {
-      const url=new URL(destination)
-      const username=url.pathname.split('/').filter(Boolean)[0]
-      if(!username) throw new Error('Telegram username is missing')
-      const telegram=new URL('https://t.me/'+encodeURIComponent(username))
-      telegram.searchParams.set('text',message)
-      window.location.assign(telegram.toString())
-    } catch {
-      window.location.assign('https://t.me/Pink_panther2806?text='+encodeURIComponent(message))
-    }
+    const reference='BS-'+Date.now().toString(36).toUpperCase()
+    supabase.from('orders').insert({reference,product_name:product.name,payment_method:method,amount:Number(product.price),status:'Pending'}).then(({error})=>{if(error)console.error('Order enquiry could not be saved:',error.message)})
+    const channel=[...channels].reverse().find(c=>{try{const host=new URL(c.url).hostname.toLowerCase().replace(/^www[.]/,'');return host==='t.me'||host==='telegram.me'||host==='wa.me'||host.endsWith('whatsapp.com')}catch{return false}})
+    if(!channel){setCheckout(null);window.alert('The store has not configured an active Telegram or WhatsApp contact channel yet. Please contact the store.');return}
+    try{const url=new URL(channel.url);const host=url.hostname.toLowerCase().replace(/^www[.]/,'');if(host==='t.me'||host==='telegram.me'){const username=url.pathname.split('/').filter(Boolean)[0];if(!username)throw new Error('Telegram username is missing');const telegram=new URL('https://t.me/'+encodeURIComponent(username));telegram.searchParams.set('text',message);window.location.assign(telegram.toString())}else if(host==='wa.me'||host.endsWith('whatsapp.com')){url.searchParams.set('text',message);window.location.assign(url.toString())}else{window.alert('The configured contact channel is not supported for checkout.')}}catch{window.alert('The configured contact channel link is invalid.')}
   }
   return <><Header/><main className="catalog-page">
     {featuredPromotion&&promotionProduct&&<section className={"live-promotion shop-promotion "+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion"><div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"LIMITED-TIME PROMOTION":"COMING SOON"}</span><h2>{featuredPromotion.title}</h2><p>{promotionProduct.name}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>beginCheckout(promotionProduct)}>{livePromotion?"Shop promotion":"Preview featured product"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"PROMOTION ENDS IN":"PROMOTION STARTS IN"}</small><strong>{promotionHours}:{promotionMinutes}:{promotionSeconds}</strong><span>HOURS&nbsp;&nbsp; MIN&nbsp;&nbsp; SEC</span></div></section>}
@@ -115,13 +102,17 @@ function Catalog() {
     <div className="catalog-filters">{filters.map(f=><button key={f} className={filter===f?'selected':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
     <div className="catalog-results"><span>{shown.length} products</span><span>Curated digital collections</span></div>
     {shown.length ? <div className="catalog-grid">{shown.map(p=><ProductCard key={p.id} p={p} onPreview={setPreview} onBuy={beginCheckout}/>)}</div> : <div className="empty-state"><Search size={25}/><h3>No products found</h3><p>Try another search or choose a different collection.</p><button className="quiet-link" onClick={()=>{setQuery('');setFilter('All collections')}}>Clear filters <ArrowRight size={15}/></button></div>}
-  </main><Footer/><PreviewModal product={preview} close={()=>setPreview(null)} onBuy={beginCheckout}/><PaymentChoiceModal product={checkout} close={closeCheckout} onSelect={completeOrder}/></>
+  </main><Footer/><PreviewModal product={preview} close={()=>setPreview(null)} onBuy={beginCheckout}/><PaymentChoiceModal product={checkout} close={closeCheckout} onSelect={completeOrder} methods={paymentMethods}/></>
 }
 function ProductDetail() {
- const {id}=useParams(), [items]=useState(readProducts), p=items.find(x=>x.id===Number(id)), [method,setMethod]=useState('Venmo'), [notice,setNotice]=useState(false)
+ const {id}=useParams(),[items,setItems]=useState([]),[methods,setMethods]=useState([]),[channels,setChannels]=useState([]),[loading,setLoading]=useState(true),[method,setMethod]=useState(''),[notice,setNotice]=useState('')
+ React.useEffect(()=>{let alive=true;supabase.from('storefront_config').select('data').eq('id',1).maybeSingle().then(({data,error})=>{if(!alive)return;const config=data?.data||{};setItems(Array.isArray(config.products)?config.products:[]);setMethods(Array.isArray(config.payments)?config.payments.filter(x=>paymentVisuals[x]):[]);setChannels(Array.isArray(config.channels)?config.channels.filter(c=>c&&c.enabled!==false&&c.url):[]);if(error)setNotice('Unable to load this product right now.');setLoading(false)});return()=>{alive=false}},[])
+ const p=items.find(x=>String(x.id)===String(id))
+ React.useEffect(()=>{if(!method&&methods.length)setMethod(methods[0])},[methods,method])
+ if(loading)return <><Header/><main className="detail-page"><div className="empty-state">Loading product…</div></main><Footer/></>
  if(!p)return <><Header/><div className="empty-state"><h2>Product not found</h2><Link to="/shop">Back to shop</Link></div><Footer/></>
- const buy=()=>{const message='Hello! I would like to purchase "'+p.name+'" for '+money(p.price,p.currency)+'. Preferred payment method: '+method+'. Please send me the instructions to complete my order.';let channels=[];try{channels=JSON.parse(localStorage.getItem('bs_channels')||'[]')}catch{}const channel=[...channels].reverse().find(c=>c&&c.enabled!==false&&c.url);if(!channel){setNotice(true);return}let destination=channel.url.trim();try{const url=new URL(destination);const host=url.hostname.toLowerCase().replace(/^www\\./,'');if(host==='t.me'||host==='telegram.me'){const username=url.pathname.split('/').filter(Boolean)[0];if(username){const telegram=new URL('https://t.me/'+encodeURIComponent(username));telegram.searchParams.set('text',message);destination=telegram.toString()}}else if(host==='wa.me'||host.endsWith('whatsapp.com')){url.searchParams.set('text',message);destination=url.toString()}}catch{}setNotice(true);window.location.assign(destination)}
- return <><Header/><main className="detail-page"><Link to="/shop" className="back-link">← Back to collection</Link><div className="detail-layout"><div className="detail-image"><img src={p.preview} alt={p.name+' preview'}/><span>PRODUCT PREVIEW</span></div><div className="detail-copy"><span className="eyebrow">{p.category} / DIGITAL COLLECTION</span><h1>{p.name}</h1><p>{p.description}</p><div className="detail-size"><span>Content size</span><b>{p.size}</b></div><div className="detail-price">{money(p.price,p.currency)}</div><label className="field-label">Choose a payment method</label><select className="detail-select" value={method} onChange={e=>setMethod(e.target.value)}><option>Venmo</option><option>Cash App</option><option>Apple Pay</option><option>Crypto</option><option>Binance</option><option>Gift Card</option><option>PayPal</option><option>Chime</option><option>Mastercard</option></select><button className="button button-dark full" onClick={buy}>Continue to order <ArrowRight size={17}/></button><div className="secure-note"><ShieldCheck size={17}/> Your order enquiry opens through your selected contact channel. No account needed.</div>{notice&&<p className="notice">Your order message is ready. If no contact channel opened, add and enable one in Admin → Contact Channels.</p>}</div></div></main><Footer/></>
+ const buy=async()=>{if(!methods.includes(method)){setNotice('No payment methods are currently enabled. Please contact the store.');return}const message='Hello! I would like to purchase "'+p.name+'" for '+money(p.price,p.currency)+'. Preferred payment method: '+method+'. Please send me the instructions to complete my order.';const reference='BS-'+Date.now().toString(36).toUpperCase();const {error}=await supabase.from('orders').insert({reference,product_name:p.name,payment_method:method,amount:Number(p.price),status:'Pending'});if(error){setNotice('We could not record your order enquiry. Please try again.');return}const channel=[...channels].reverse().find(c=>{try{const host=new URL(c.url).hostname.toLowerCase().replace(/^www[.]/,'');return host==='t.me'||host==='telegram.me'||host==='wa.me'||host.endsWith('whatsapp.com')}catch{return false}});if(!channel){setNotice('Your enquiry was saved, but the store has not configured an active Telegram or WhatsApp channel.');return}try{const url=new URL(channel.url),host=url.hostname.toLowerCase().replace(/^www[.]/,'');if(host==='t.me'||host==='telegram.me'){const username=url.pathname.split('/').filter(Boolean)[0];if(!username)throw new Error();const telegram=new URL('https://t.me/'+encodeURIComponent(username));telegram.searchParams.set('text',message);window.location.assign(telegram.toString())}else if(host==='wa.me'||host.endsWith('whatsapp.com')){url.searchParams.set('text',message);window.location.assign(url.toString())}}catch{setNotice('The store contact link is invalid. Please contact the store directly.')}}
+ return <><Header/><main className="detail-page"><Link to="/shop" className="back-link">← Back to collection</Link><div className="detail-layout"><div className="detail-image">{p.previewType==='video'?<video src={p.preview} poster={p.coverType==='image'?p.cover:undefined} controls playsInline preload="metadata"/>:<img src={p.preview} alt={p.name+' preview'}/>}<span>PRODUCT PREVIEW</span></div><div className="detail-copy"><span className="eyebrow">{p.category} / DIGITAL COLLECTION</span><h1>{p.name}</h1><p>{p.description}</p><div className="detail-size"><span>Content size</span><b>{p.size}</b></div><div className="detail-price">{money(p.price,p.currency)}</div><label className="field-label" htmlFor="detail-payment">Choose an enabled payment method</label><select id="detail-payment" className="detail-select" value={method} onChange={e=>setMethod(e.target.value)} disabled={!methods.length}>{methods.map(m=><option key={m} value={m}>{m==='Master card'?'Mastercard':m}</option>)}</select><button className="button button-dark full" onClick={buy} disabled={!methods.length}>Continue to order <ArrowRight size={17}/></button><div className="secure-note"><ShieldCheck size={17}/> Your order enquiry is recorded securely. No account needed.</div>{notice&&<p className="notice" role="status">{notice}</p>}</div></div></main><Footer/></>
 }
 const adminNav=[['Overview',LayoutDashboard],['Products',Boxes],['Categories',Tags],['Orders',ClipboardList],['Payment Methods',CreditCard],['Contact Channels',MessageCircle],['Promotions',Megaphone],['Website Settings',Settings]]
 function AdminLogin(){
