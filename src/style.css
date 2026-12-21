@@ -266,3 +266,102 @@ body{background:#f1eff5;color:#272431}
 .promotion-status.live{color:#47734d}.promotion-status.upcoming{color:#8a6846}
 .promotion-card-top button{background:#f5eee7;color:#86654a}
 @media(max-width:650px){.promotion-form-heading{padding:18px}.promotion-step{padding:18px}.promotion-submit{margin:16px 18px 18px;width:calc(100% - 36px);justify-content:center}.promotion-cards{grid-template-columns:1fr}.admin-sidebar{box-shadow:8px 0 28px rgba(45,32,20,.12)}}
+
+
+/* Complete BEST SELLER admin refresh — ivory workspace, espresso cards */
+.admin-layout{min-height:100vh;background:#f5f1eb;color:#30241c}
+.admin-sidebar{width:258px;background:#fff;border-right:1px solid #e9dfd4;color:#3d2d22;padding:30px 18px 20px;box-shadow:5px 0 24px rgba(65,43,27,.035)}
+.admin-sidebar .wordmark{padding:0 10px 42px;color:#3e2c20;font-size:12px;letter-spacing:.11em}
+.admin-sidebar .mark{width:35px;height:35px;border-radius:10px;background:#67462f;color:#fff;font-size:19px}
+.admin-label{padding:0 12px 13px;color:#a28e7b;font-size:9px;font-weight:800;letter-spacing:.17em}
+.admin-sidebar nav{gap:6px}
+.admin-sidebar nav button{min-height:44px;padding:0 13px;border-radius:10px;color:#796858;font-size:11px;font-weight:600;transition:background .18s,color .18s}
+.admin-sidebar nav button svg{color:#a18b77}
+.admin-sidebar nav button.active{background:#68482f;color:#fff;box-shadow:0 5px 13px rgba(83,54,34,.17)}
+.admin-sidebar nav button.active svg{color:#fff}
+.admin-sidebar nav button:hover:not(.active){background:#f5eee6;color:#5d3f29;box-shadow:none}
+.sidebar-bottom{padding:17px 5px 0;border-top:1px solid #eee5dc}
+.admin-avatar{width:36px;height:36px;border-radius:11px;background:#eadbca;color:#69482f}
+.sidebar-bottom b{color:#4b3829;font-size:10px}
+.sidebar-bottom small{color:#a08d7b}
+.sidebar-bottom button{color:#896d55}
+.admin-main{background:#f5f1eb}
+.admin-topbar{height:88px;padding:0 40px;background:#fff;border-bottom:1px solid #e9dfd4;position:sticky;top:0;z-index:15}
+.admin-topbar h1{color:#3e2d21;font:700 21px Manrope,sans-serif;letter-spacing:-.045em}
+.admin-topbar .eyebrow{color:#a18b76;letter-spacing:.16em}
+.view-store{padding:11px 15px;border:1px solid #e9ded2;border-radius:10px;background:#f8f4ef;color:#65452e;font-size:10px}
+.admin-content{max-width:1500px;padding:36px 40px 55px;background:#f5f1eb}
+.welcome-row{align-items:flex-end;margin-bottom:25px}
+.welcome-row h2{color:#3c2b20;font:700 27px Manrope,sans-serif;letter-spacing:-.055em}
+.welcome-row p{color:#897866;font-size:12px}
+.date-chip{border:1px solid #e6dbcf;border-radius:9px;background:#fff;color:#806b57;padding:10px 14px}
+.stats-grid{gap:16px}
+.stat-card{position:relative;overflow:hidden;min-height:145px;padding:21px 22px;border:1px solid #5f402c;border-radius:15px;background:linear-gradient(145deg,#765239 0%,#4c3324 100%)!important;box-shadow:0 9px 24px rgba(71,45,27,.13);color:#fff}
+.stat-card:nth-child(2){background:linear-gradient(145deg,#8a6547 0%,#5e402b 100%)!important}
+.stat-card:nth-child(3){background:linear-gradient(145deg,#684a36 0%,#3f2c21 100%)!important}
+.stat-card:nth-child(4){background:linear-gradient(145deg,#9a7657 0%,#65452e 100%)!important}
+.stat-card:after{content:"";position:absolute;width:125px;height:125px;right:-38px;bottom:-65px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 17px rgba(255,255,255,.035),0 0 0 34px rgba(255,255,255,.025)}
+.stat-card>div{position:relative;z-index:1;color:#eadfd4;font-size:11px;font-weight:600}
+.stat-card>div svg{color:#e4c8a9!important}
+.stat-card>strong{position:relative;z-index:1;color:#fff;font:700 29px Manrope,sans-serif;margin:19px 0 8px;letter-spacing:-.05em}
+.stat-card>small{position:relative;z-index:1;color:#d6c3b2;font-size:9px}
+.admin-panels{gap:18px;margin-top:20px}
+.admin-panel{padding:23px;border:1px solid #e9dfd4;border-radius:15px;background:#fff;box-shadow:0 5px 20px rgba(65,43,27,.045)}
+.panel-heading{margin-bottom:20px}
+.panel-heading h3{color:#473324;font:700 15px Manrope}
+.panel-heading p{color:#9a8878;font-size:10px}
+.panel-heading button{color:#795538}
+.table-head{color:#a18e7d;border-color:#eee6de}
+.table-row{border-color:#f1ebe4;color:#49392c;font-size:10px}
+.table-row b,.table-row strong{color:#493426}
+.table-row span{color:#8b7968}
+.table-row select{border:1px solid #e8ded3;border-radius:7px;background:#fbf8f4;color:#5d4632;padding:7px;font-size:10px}
+.quick-action{padding:14px 12px;margin:5px 0;border:1px solid #eee5db;border-radius:10px;background:#fbf8f4;color:#60442e}
+.quick-action span svg{color:#8a6343}
+.quick-action>svg{color:#a38b75}
+.quick-action:hover{background:#f1e6d9;border-color:#dfcbb7}
+.setup-note{background:#efe5d9;border:1px solid #e5d5c4;border-radius:12px;color:#745338}
+.setup-note p{color:#8a7765}
+.admin-section-head{margin-bottom:22px}
+.admin-section-head h2{color:#402f23;font:700 24px Manrope;letter-spacing:-.045em}
+.admin-section-head p{color:#907d6b;font-size:11px}
+.admin-filter{border:1px solid #e9dfd4;border-radius:12px;background:#fff;padding:12px 15px}
+.manage-product,.admin-form-modal,.settings-form,.inline-add,.settings-list,.order-manage-row{border:1px solid #e9dfd4!important;border-radius:13px!important;background:#fff!important;box-shadow:0 4px 16px rgba(65,43,27,.04)}
+.button-dark{border-radius:9px;background:#68482f;color:#fff;box-shadow:0 5px 12px rgba(80,51,31,.13)}
+.button-dark:hover{background:#4d3424}
+.admin-empty,.admin-empty-box{border:1px dashed #dfd0c0;border-radius:12px;background:#fbf8f4;color:#917e6b}
+.promotion-form{max-width:860px;background:#fff;border:1px solid #e8ded2;border-radius:16px;box-shadow:0 6px 22px rgba(65,43,27,.05)}
+.promotion-form-heading{background:#f4ece3}
+.promotion-step-title>span{background:#eadbca;color:#68482f}
+.promotion-submit{border-radius:9px}
+.promotion-card{border:1px solid #e7dbcf;border-radius:14px;background:#fff;box-shadow:0 5px 17px rgba(65,43,27,.05)}
+.promotion-card.is-live,.promotion-card.is-upcoming{background:#fff;border-color:#cdb89f}
+.promotion-countdown{background:#f4ece3}
+.promotion-countdown strong{color:#68482f}
+.promotion-status.live{color:#4e7a50}
+@media(max-width:900px){.admin-content{padding:28px 24px 45px}.admin-sidebar{width:235px}}
+@media(max-width:650px){
+ .admin-sidebar{position:fixed;z-index:60;inset:0 auto 0 0;width:min(290px,84vw);transform:translateX(-105%);transition:transform .22s ease;box-shadow:none}
+ .admin-sidebar.show{transform:translateX(0);box-shadow:12px 0 35px rgba(45,29,18,.18)}
+ .admin-topbar{height:75px;padding:0 17px;position:sticky}
+ .admin-topbar h1{font-size:18px}
+ .admin-content{padding:24px 16px 40px}
+ .welcome-row{align-items:flex-start;gap:12px;flex-direction:column}
+ .welcome-row h2{font-size:23px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stat-card{min-height:126px;padding:15px;border-radius:12px}
+ .stat-card>strong{font-size:23px;margin:15px 0 7px}
+ .admin-panels{grid-template-columns:1fr}
+ .admin-panel{padding:17px}
+ .shop-promotion{margin:18px 0 25px}
+}
+.shop-promotion{position:relative;overflow:hidden;margin:26px 0 34px;padding:28px 32px;border:1px solid #d7c3ad;border-radius:18px;background:linear-gradient(115deg,#f4e9dc 0%,#fffaf4 62%,#ead9c7 100%);box-shadow:0 12px 30px rgba(83,54,34,.09)}
+.shop-promotion:after{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-105px;border:1px solid #b9997b55;border-radius:50%;box-shadow:0 0 0 20px #b9997b12,0 0 0 42px #b9997b0c}
+.shop-promotion .live-promotion-kicker{color:#805b3d;font-size:10px}
+.shop-promotion h2{color:#493322;font-size:28px}
+.shop-promotion p{color:#816b57;font-size:12px}
+.shop-promotion button{background:#68482f;border-radius:9px;padding:13px 17px;font-size:11px}
+.shop-promotion .live-promotion-timer{position:relative;z-index:1;min-width:205px;border-left:1px solid #cbb49c}
+.shop-promotion .live-promotion-timer small,.shop-promotion .live-promotion-timer span{color:#86684d;font-size:9px}
+.shop-promotion .live-promotion-timer strong{color:#573a27;font-size:32px;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.shop-promotion{padding:21px 19px;gap:15px}.shop-promotion h2{font-size:23px}.shop-promotion .live-promotion-timer{border-left:0;border-top:1px solid #cbb49c;min-width:0;width:100%;padding:15px 0 0}.shop-promotion .live-promotion-timer strong{font-size:29px}}
