@@ -1,0 +1,38 @@
+name: Unpack Claude storefront archive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/unpack-claude-zip.yml"
+    branches:
+      - "fix/shared-storefront-data-and-media"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/shared-storefront-data-and-media
+          fetch-depth: 0
+      - name: Fetch Claude archive branch
+        run: git fetch origin claude-updated-storefrontUI
+      - name: Extract archive into review folder
+        run: |
+          mkdir -p /tmp/claude-archive
+          git show origin/claude-updated-storefrontUI:best-seller-redesigned.zip > /tmp/best-seller-redesigned.zip
+          unzip -q /tmp/best-seller-redesigned.zip -d /tmp/claude-archive
+          mkdir -p claude-unpacked-review
+          cp -R /tmp/claude-archive/. claude-unpacked-review/
+          find claude-unpacked-review -maxdepth 4 -type f -print
+      - name: Commit extracted files for inspection
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add claude-unpacked-review
+          git commit -m "chore: unpack Claude storefront archive for review" || exit 0
+          git push origin HEAD:fix/shared-storefront-data-and-media
