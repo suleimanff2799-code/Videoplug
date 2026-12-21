@@ -21,7 +21,8 @@ export const paymentVisuals={
  'Chime':{color:'#00A86B',ink:'#fff',logo:'',fallback:'C',description:'Chime'},
  'Master card':{color:'#EB001B',ink:'#fff',logo:'https://cdn.simpleicons.org/mastercard/EB001B',fallback:'MC',description:'Mastercard'}
 }
-const normalizeChannelUrl=(value)=>{const raw=String(value||'').trim();if(!raw)return '';const withScheme=/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:'https://'+raw;try{const url=new URL(withScheme);if(!['http:','https:'].includes(url.protocol))return '';return url.toString().replace(/\/$/,'')}catch{return ''}}\nconst read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
+const normalizeChannelUrl=(value)=>{const raw=String(value||'').trim();if(!raw)return '';const withScheme=/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:'https://'+raw;try{const url=new URL(withScheme);if(!['http:','https:'].includes(url.protocol))return '';return url.toString().replace(/\/$/,'')}catch{return ''}}
+const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value))
 const currencySymbols={USD:'$',EUR:'€',NGN:'₦',JPY:'¥'}
 const money=(n,currency='NGN')=>(currencySymbols[currency]||'₦')+Number(n||0).toLocaleString('en-US')
@@ -36,7 +37,9 @@ function AdminWorkspace(){
 }
 export default AdminWorkspace;
 function AdminWorkspaceInner(){
- const [active,setActive]=useState('Overview');\n const [promoClock,setPromoClock]=useState(Date.now());\n useEffect(()=>{const timer=setInterval(()=>setPromoClock(Date.now()),1000);return()=>clearInterval(timer)},[]);
+ const [active,setActive]=useState('Overview');
+ const [promoClock,setPromoClock]=useState(Date.now());
+ useEffect(()=>{const timer=setInterval(()=>setPromoClock(Date.now()),1000);return()=>clearInterval(timer)},[]);
  const [mobile,setMobile]=useState(false);
  const [adminEmail,setAdminEmail]=useState('');
  const adminRole='Authorised admin';
