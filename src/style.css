@@ -365,3 +365,51 @@ body{background:#f1eff5;color:#272431}
 .shop-promotion .live-promotion-timer small,.shop-promotion .live-promotion-timer span{color:#86684d;font-size:9px}
 .shop-promotion .live-promotion-timer strong{color:#573a27;font-size:32px;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.shop-promotion{padding:21px 19px;gap:15px}.shop-promotion h2{font-size:23px}.shop-promotion .live-promotion-timer{border-left:0;border-top:1px solid #cbb49c;min-width:0;width:100%;padding:15px 0 0}.shop-promotion .live-promotion-timer strong{font-size:29px}}
+
+
+/* Deep espresso cards across the admin workspace */
+.admin-panels>.admin-panel{
+ background:linear-gradient(145deg,#563923 0%,#352317 100%);
+ border:1px solid #65472f;
+ border-radius:16px;
+ color:#fff;
+ box-shadow:0 12px 28px rgba(55,34,19,.16);
+}
+.admin-panels>.admin-panel .panel-heading h3,
+.admin-panels>.admin-panel .panel-heading button{color:#fff}
+.admin-panels>.admin-panel .panel-heading p{color:#d1bba6}
+.admin-panels>.admin-panel .table-head{color:#d0b9a3;border-color:#74583f}
+.admin-panels>.admin-panel .table-row{color:#f8f0e8;border-color:#6b4c34}
+.admin-panels>.admin-panel .table-row b,
+.admin-panels>.admin-panel .table-row strong{color:#fff}
+.admin-panels>.admin-panel .table-row span{color:#ddc9b6}
+.admin-panels>.admin-panel .table-row select{background:#f8f2eb;color:#503722;border-color:#b89a7d}
+.admin-panels>.admin-panel .admin-empty{color:#e0cbb7}
+.admin-panels>.admin-panel .quick-action{
+ background:linear-gradient(110deg,#765239,#5a3b26);
+ border:1px solid #8b6749;
+ color:#fff;
+ border-radius:11px;
+}
+.admin-panels>.admin-panel .quick-action span svg,
+.admin-panels>.admin-panel .quick-action>svg{color:#e8c9a9}
+.admin-panels>.admin-panel .quick-action:hover{background:#8a6241;border-color:#b08a67}
+.promotion-card{
+ background:linear-gradient(145deg,#65452f 0%,#3c291d 100%)!important;
+ border:1px solid #76563b!important;
+ color:#fff;
+ box-shadow:0 10px 24px rgba(55,34,19,.13)!important;
+}
+.promotion-card h4{color:#fff!important}
+.promotion-card p,.promotion-card .promotion-dates{color:#e0cbb7!important}
+.promotion-card .promotion-dates{border-color:#806148}
+.promotion-card .promotion-countdown{background:#2d1e15;border:1px solid #76563b}
+.promotion-card .promotion-countdown small{color:#d9b995}
+.promotion-card .promotion-countdown strong{color:#fff}
+.promotion-card .promotion-countdown em{color:#d2bba5}
+.promotion-card-top button{background:#815d40!important;color:#fff!important}
+.promotion-status.live,.promotion-status.upcoming,.promotion-status.ended{color:#f0d1ad!important}
+@media(max-width:650px){
+ .admin-panels>.admin-panel{padding:17px}
+ .promotion-card{padding:18px}
+}
