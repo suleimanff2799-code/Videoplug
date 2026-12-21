@@ -413,3 +413,10 @@ body{background:#f1eff5;color:#272431}
  .admin-panels>.admin-panel{padding:17px}
  .promotion-card{padding:18px}
 }
+
+/* Admin password recovery */
+.login-options{margin:12px 0 18px}
+.login-options .forgot{padding:4px 0;cursor:pointer}
+.login-text-button{display:block;margin:16px auto 0;border:0;background:none;color:#68745b;font-size:11px;font-weight:700;cursor:pointer;padding:8px}
+.login-success{padding:11px 13px;background:#edf3e9;color:#43583c;font-size:11px;line-height:1.6;margin:15px 0}
+.login-error{padding:11px 13px;background:#f8ece8;color:#984b38;font-size:11px;line-height:1.6;margin:15px 0}
