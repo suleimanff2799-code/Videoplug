@@ -71,15 +71,12 @@ function Catalog() {
   const [filter,setFilter] = useState('All collections')
   const [preview,setPreview] = useState(null)
   const [checkout,setCheckout] = useState(null)
-  const filters = ['All collections','Popular','New arrivals','Offers']
+  const productCategories = [...new Set(items.map(p => (p.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b))
+  const filters = ['All collections', ...productCategories]
   const shown = useMemo(() => items.filter(p => {
-    const text = (p.name+' '+p.description+' '+p.category).toLowerCase()
+    const text = (p.name+' '+p.description+' '+(p.category||'')).toLowerCase()
     const matchesText = text.includes(query.toLowerCase())
-    const tag = (p.tag||'').toLowerCase()
-    const matchesFilter = filter==='All collections' ||
-      (filter==='Popular' && (tag.includes('popular') || tag.includes('best'))) ||
-      (filter==='New arrivals' && tag.includes('new')) ||
-      (filter==='Offers' && (p.discount || p.originalPrice))
+    const matchesFilter = filter==='All collections' || (p.category||'').trim()===filter
     return matchesText && matchesFilter && p.status!=='draft'
   }),[items,query,filter])
   const livePromotion=promotions.find(p=>clock>=new Date(p.startAt||0).getTime()&&clock<new Date(p.endAt||0).getTime())
