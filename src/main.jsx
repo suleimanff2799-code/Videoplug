@@ -86,10 +86,10 @@ function Catalog() {
   const promotionRemaining=Math.max(0,promotionTarget-clock),promotionHours=String(Math.floor(promotionRemaining/3600000)).padStart(2,'0'),promotionMinutes=String(Math.floor(promotionRemaining%3600000/60000)).padStart(2,'0'),promotionSeconds=String(Math.floor(promotionRemaining%60000/1000)).padStart(2,'0')
   const beginCheckout = product => { setPreview(null); setCheckout(product) }
   const closeCheckout = () => setCheckout(null)
-  const completeOrder = (product, method) => {
+  const completeOrder = async (product, method) => {
     const message = 'Hello! I would like to purchase "'+product.name+'" for '+money(product.price,product.currency)+'. Preferred payment method: '+method+'. Please send me the instructions to complete my order.'
     const reference='BS-'+Date.now().toString(36).toUpperCase()
-    supabase.from('orders').insert({reference,product_name:product.name,payment_method:method,amount:Number(product.price),status:'Pending'}).then(({error})=>{if(error)console.error('Order enquiry could not be saved:',error.message)})
+    const {error:orderError}=await supabase.from('orders').insert({reference,product_name:product.name,payment_method:method,amount:Number(product.price),status:'Pending'});if(orderError){console.error('Order enquiry could not be saved:',orderError.message);setCheckout(null);window.alert('We could not record your order enquiry. Please try again.');return}
     const channel=[...channels].reverse().find(c=>{try{const host=new URL(c.url).hostname.toLowerCase().replace(/^www[.]/,'');return host==='t.me'||host==='telegram.me'||host==='wa.me'||host.endsWith('whatsapp.com')}catch{return false}})
     if(!channel){setCheckout(null);window.alert('The store has not configured an active Telegram or WhatsApp contact channel yet. Please contact the store.');return}
     try{const url=new URL(channel.url);const host=url.hostname.toLowerCase().replace(/^www[.]/,'');if(host==='t.me'||host==='telegram.me'){const username=url.pathname.split('/').filter(Boolean)[0];if(!username)throw new Error('Telegram username is missing');const telegram=new URL('https://t.me/'+encodeURIComponent(username));telegram.searchParams.set('text',message);window.location.assign(telegram.toString())}else if(host==='wa.me'||host.endsWith('whatsapp.com')){url.searchParams.set('text',message);window.location.assign(url.toString())}else{window.alert('The configured contact channel is not supported for checkout.')}}catch{window.alert('The configured contact channel link is invalid.')}
