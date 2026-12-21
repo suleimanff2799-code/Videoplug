@@ -25,3 +25,7 @@ insert into public.storefront_config(id,data) values (1,'{"products":[],"categor
 on conflict (id) do nothing;
 insert into public.store_admin_config(id,data) values (1,'{"products":[],"categories":["Popular","New Arrivals","Collections"],"payments":["Venmo"],"channels":[],"promos":[],"settings":{"shopName":"BEST SELLER","tagline":"Good finds. Thoughtfully collected.","description":"A carefully selected place for digital resources, creative tools and useful things.","currency":"NGN"}}'::jsonb)
 on conflict (id) do nothing;
+
+grant select on public.storefront_config to anon, authenticated;
+grant insert, update on public.storefront_config to authenticated;
+grant select, insert, update on public.store_admin_config to authenticated;
