@@ -25,6 +25,11 @@ function AdminWorkspace(){
 }
 export default AdminWorkspace;
 function AdminWorkspaceInner(){
+ const [active,setActive]=useState('Overview');
+ const [mobile,setMobile]=useState(false);
+ const [adminEmail,setAdminEmail]=useState('');
+ const adminRole='Authorised admin';
+ useEffect(()=>{let alive=true;supabase?.auth.getUser().then(({data})=>{if(alive)setAdminEmail(data.user?.email||'Administrator')});return()=>{alive=false}},[]);
  const [products,setProducts]=useState(()=>readProducts()),[categories,setCategories]=useState(()=>read('bs_categories',standardCategories)),[payments,setPayments]=useState(()=>{const banned=['bank transfer','flutterwave','paystack','paga','opay','palmpay','moniepoint','remita','interswitch','verve','kuda','chipper cash'];return read('bs_payments',['International Bank Transfer']).filter(x=>!banned.includes(String(x).toLowerCase()))}),[channels,setChannels]=useState(()=>read('bs_channels',[{name:'WhatsApp',url:'https://wa.me/',enabled:true}])),[orders,setOrders]=useState(()=>read('bs_orders',[])),[promos,setPromos]=useState(()=>read('bs_promos',[])),[settings,setSettings]=useState(()=>read('bs_settings',{shopName:'BEST SELLER',tagline:'Good finds. Thoughtfully collected.',description:'A carefully selected place for digital resources, creative tools and useful things.',currency:'NGN'}))
  useEffect(()=>save('bs_products',products),[products]);useEffect(()=>save('bs_categories',categories),[categories]);useEffect(()=>save('bs_payments',payments),[payments]);useEffect(()=>save('bs_channels',channels),[channels]);useEffect(()=>save('bs_orders',orders),[orders]);useEffect(()=>save('bs_promos',promos),[promos]);useEffect(()=>save('bs_settings',settings),[settings])
  const [editing,setEditing]=useState(null),[search,setSearch]=useState(''),[paymentSearch,setPaymentSearch]=useState(''),[newCategory,setNewCategory]=useState(''),[uploading,setUploading]=useState(''),[newChannel,setNewChannel]=useState({name:'',url:''}),[newPromo,setNewPromo]=useState({title:'',code:'',discount:''}),[toast,setToast]=useState('')
