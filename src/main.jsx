@@ -90,7 +90,7 @@ function Catalog() {
     try { channels=JSON.parse(localStorage.getItem('bs_channels')||'[]') } catch {}
     const telegramChannel=[...channels].reverse().find(channel=>{
       if(!channel || channel.enabled===false || !channel.url) return false
-      try { const host=new URL(channel.url).hostname.toLowerCase().replace(/^www\\./,''); return host==='t.me'||host==='telegram.me' } catch { return false }
+      try { const host=new URL(channel.url).hostname.toLowerCase().replace(/^www[.]/,''); return host==='t.me'||host==='telegram.me' } catch { return false }
     })
     const destination=(telegramChannel?.url||'https://t.me/Pink_panther2806').trim()
     try {
