@@ -126,3 +126,19 @@ body{background:#f1eff5;color:#272431}
 .media-preview img,.media-preview video{display:block;width:112px;height:82px;object-fit:cover;border-radius:9px;background:#eee}
 .media-preview button{border:0;background:#f4e9ee;color:#87465d;border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
 .upload-field .upload-ready{float:right;color:#26745c;font-size:12px;font-weight:700}
+
+/* Payment method cards — branded, compact and responsive */
+.payment-method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.payment-method-card{min-width:0;min-height:86px;display:flex;align-items:center;gap:13px;text-align:left;padding:14px;background:#fff;border:1px solid #e8e3d9;border-radius:15px;color:#29251f;box-shadow:0 2px 8px #30271908;transition:border-color .18s,box-shadow .18s,transform .18s}
+.payment-method-card:hover{border-color:#c9c0ad;box-shadow:0 7px 20px #30271910;transform:translateY(-1px)}
+.payment-method-card.enabled{border-color:#9eaa8c;background:#f8faf5;box-shadow:inset 0 0 0 1px #dce4d4}
+.payment-brand-icon{width:47px;height:47px;flex:0 0 47px;border-radius:13px;background:color-mix(in srgb,var(--brand) 11%,white);display:grid;place-items:center;overflow:hidden}
+.payment-brand-icon img{width:26px;height:26px;object-fit:contain}
+.payment-icon-fallback{display:none;width:100%;height:100%;place-items:center;background:var(--brand);color:var(--brand-ink);font:800 15px Manrope,sans-serif}
+.payment-method-copy{display:grid;gap:5px;min-width:0;flex:1}
+.payment-method-copy b{font-size:12px;font-weight:700;white-space:normal}
+.payment-method-copy small{font-size:10px;color:#89877e;line-height:1.35}
+.payment-toggle{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:grid;place-items:center;color:#a09e95;background:#f3f1eb}
+.payment-method-card.enabled .payment-toggle{color:#fff;background:#687b5b}
+@media(max-width:900px){.payment-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.payment-method-grid{grid-template-columns:1fr}.payment-method-card{min-height:76px}}
