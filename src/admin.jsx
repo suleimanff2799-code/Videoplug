@@ -12,7 +12,16 @@ const nav=[['Overview',LayoutDashboard],['Products',Boxes],['Categories',Tags],[
 const paymentCatalogue=['Venmo','Cash App','Apple Pay','Crypto','Binance','Gift Card','PayPal','Chime','Master card']
 const paymentVisuals={
  'Venmo':{color:'#008CFF',ink:'#fff',logo:'https://cdn.simpleicons.org/venmo/008CFF',fallback:'V',description:'Venmo payment'},
- 'Cash App':{color:'#00C244',ink:'#fff',logo:'https://cdn.simpleicons.org/cashapp/00C244',fallback:'const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
+ 'Cash App':{color:'#00C244',ink:'#fff',logo:'https://cdn.simpleicons.org/cashapp/00C244',fallback:'$',description:'Cash App payment'},
+ 'Apple Pay':{color:'#111111',ink:'#fff',logo:'https://cdn.simpleicons.org/applepay/FFFFFF',fallback:'Pay',description:'Apple Pay'},
+ 'Crypto':{color:'#F7931A',ink:'#fff',logo:'https://cdn.simpleicons.org/bitcoin/F7931A',fallback:'₿',description:'Cryptocurrency'},
+ 'Binance':{color:'#F0B90B',ink:'#171717',logo:'https://cdn.simpleicons.org/binance/171717',fallback:'B',description:'Binance'},
+ 'Gift Card':{color:'#A35BC7',ink:'#fff',logo:'',fallback:'GC',description:'Gift card'},
+ 'PayPal':{color:'#003087',ink:'#fff',logo:'https://cdn.simpleicons.org/paypal/003087',fallback:'P',description:'PayPal'},
+ 'Chime':{color:'#00A86B',ink:'#fff',logo:'',fallback:'C',description:'Chime'},
+ 'Master card':{color:'#EB001B',ink:'#fff',logo:'https://cdn.simpleicons.org/mastercard/EB001B',fallback:'MC',description:'Mastercard'}
+}
+const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value))
 const currencySymbols={USD:'$',EUR:'€',NGN:'₦',JPY:'¥'}
 const money=(n,currency='NGN')=>(currencySymbols[currency]||'₦')+Number(n||0).toLocaleString('en-US')
