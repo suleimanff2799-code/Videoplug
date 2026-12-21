@@ -10,7 +10,7 @@ const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY
 const supabase=supabaseUrl&&supabaseKey?createClient(supabaseUrl,supabaseKey):null
 const nav=[['Overview',LayoutDashboard],['Products',Boxes],['Categories',Tags],['Orders',ClipboardList],['Payment Methods',CreditCard],['Contact Channels',MessageCircle],['Promotions',Megaphone],['Website Settings',Settings],['Admin Management',Users]]
 const paymentCatalogue=['Venmo','Cash App','Apple Pay','Crypto','Binance','Gift Card','PayPal','Chime','Master card']
-const paymentVisuals={
+export const paymentVisuals={
  'Venmo':{color:'#008CFF',ink:'#fff',logo:'https://cdn.simpleicons.org/venmo/008CFF',fallback:'V',description:'Venmo payment'},
  'Cash App':{color:'#00C244',ink:'#fff',logo:'https://cdn.simpleicons.org/cashapp/00C244',fallback:'$',description:'Cash App payment'},
  'Apple Pay':{color:'#111111',ink:'#fff',logo:'https://cdn.simpleicons.org/applepay/FFFFFF',fallback:'Pay',description:'Apple Pay'},
