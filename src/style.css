@@ -552,3 +552,8 @@ body:has(.catalog-page){background:var(--bs-surface);color:var(--bs-ink)}
  .catalog-card-body{padding:10px}
  .catalog-price{font-size:17px}
 }
+
+
+.catalog-footer a{min-height:44px;display:inline-flex;align-items:center}
+.catalog-footer a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.catalog-footer a:active{box-shadow:inset 0 0 0 999px rgba(36,26,34,.08)}
