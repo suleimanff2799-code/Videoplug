@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, ChevronRight, Search, ShoppingBag, Menu, X, Play, Image as ImageIcon, SlidersHorizontal, ChevronDown, Check, ShieldCheck, Package, LayoutDashboard, Boxes, Tags, ClipboardList, CreditCard, MessageCircle, Megaphone, Settings, LogOut, Plus, MoreHorizontal, Eye, Pencil, Trash2, TrendingUp, Clock3, CircleDollarSign } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Search, ShoppingBag, Menu, X, Play, Image as ImageIcon, SlidersHorizontal, ChevronDown, Check, ShieldCheck, Package, LayoutDashboard, Boxes, Tags, ClipboardList, CreditCard, MessageCircle, Megaphone, Settings, LogOut, Plus, MoreHorizontal, Eye, Pencil, Trash2, TrendingUp, Clock3, CircleDollarSign } from 'lucide-react'
 import './style.css'
 import AdminWorkspace, { paymentVisuals } from './admin.jsx'
 const supabaseUrl=import.meta.env.VITE_SUPABASE_URL
@@ -17,35 +17,25 @@ const readPromotions = () => { try { const saved=JSON.parse(localStorage.getItem
 const categories = ['All collections', 'Creative', 'Photography', 'Business', 'Career']
 
 function Header() {
-  const [menuOpen,setMenuOpen]=useState(false)
   return <header className="site-header catalog-header"><div className="header-inner">
-    <Link to="/" className="wordmark" aria-label="BESTSELLER home"><span className="brand-name">BESTSELLER</span></Link>
-    <span className="header-spacer" aria-hidden="true"/>
-    <a className="contact-pill" href="#contact"><MessageCircle size={16}/> <span>Contact us</span> <ArrowUpRight size={14}/></a>
-    <button className="catalog-menu-button" type="button" aria-label={menuOpen?'Close menu':'Open menu'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(open=>!open)}>{menuOpen?<X size={19}/>:<Menu size={19}/>}</button>
-  </div>{menuOpen&&<nav className="catalog-menu-panel" aria-label="Shop navigation"><a href="#collection" onClick={()=>setMenuOpen(false)}>The collection <ChevronRight size={16}/></a><a href="#contact" onClick={()=>setMenuOpen(false)}>Contact us <ChevronRight size={16}/></a></nav>}</header>
+    <Link to="/" className="wordmark"><span className="brand-name">BESTSELLER</span></Link>
+    <a className="contact-pill" href="#contact"><MessageCircle size={16}/> Contact us <ArrowUpRight size={14}/></a>
+  </div></header>
 }
 function Footer() {
   return <footer className="footer catalog-footer" id="contact"><div className="footer-top"><div><Link to="/" className="wordmark light"><span className="brand-name">BESTSELLER</span></Link><p>Good finds. Carefully selected.</p></div><div className="footer-links"><a href="mailto:hello@bestseller.store">Email us</a><Link to="/admin/login">Admin</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} BEST SELLER</span><span>Thank you for shopping with us.</span></div></footer>
 }
 function ProductCard({p, onPreview, onBuy}) {
-  const fileCount=p.fileCount??p.file_count??p.filesCount
   return <article className="catalog-card">
     <button className="catalog-media" onClick={() => onPreview(p)} aria-label={'Preview '+p.name}>
       <img src={p.cover} alt={p.name}/>
       {p.tag && <span className="catalog-tag">{p.tag}</span>}
     </button>
     <div className="catalog-card-body">
-      <h3>{p.name}</h3>
-      <p className="catalog-description">{p.description}</p>
-      <div className="catalog-meta-row">
-        <div className="catalog-badges">
-          {fileCount!==undefined&&fileCount!==null&&String(fileCount).trim()!==''&&<span>{fileCount} {Number(fileCount)===1?'file':'files'}</span>}
-          {p.size&&<span>{p.size}</span>}
-        </div>
-        <div className="catalog-price">{money(p.price,p.currency)}</div>
-      </div>
-      <div className="catalog-actions"><button className="preview-button" type="button" onClick={()=>onPreview(p)}>Preview</button><button className="buy-button" type="button" onClick={()=>onBuy(p)}>Buy now</button></div>
+      <h3>{p.name}</h3><p className="catalog-description">{p.description}</p>
+      <div className="catalog-badges"><span>{p.category}</span><span>{p.size}</span></div>
+      <div className="catalog-price">{money(p.price,p.currency)}</div>
+      <div className="catalog-actions"><button className="preview-button" onClick={()=>onPreview(p)}>Preview</button><button className="buy-button" type="button" onClick={()=>onBuy(p)}>Buy now <small>{money(p.price,p.currency)}</small></button></div>
     </div>
   </article>
 }
@@ -118,13 +108,13 @@ function Catalog() {
     }
   }
   return <><Header/><main className="catalog-page">
-    {featuredPromotion&&promotionProduct&&<section className={"live-promotion shop-promotion "+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion"><div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"Limited-time promotion":"Coming soon"}</span><h2>{featuredPromotion.title}</h2><p>{promotionProduct.name}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>beginCheckout(promotionProduct)}>{livePromotion?"Shop promotion":"Preview featured product"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"Promotion ends in":"Promotion starts in"}</small><div className="promotion-countdown-tiles"><div><strong>{promotionHours}</strong><span>HOURS</span></div><div><strong>{promotionMinutes}</strong><span>MIN</span></div><div><strong>{promotionSeconds}</strong><span>SEC</span></div></div></div></section>}
-    <section className="offer-banner" aria-label="Best Seller Edit"><div className="offer-banner-copy"><span className="offer-kicker">Best Seller Edit</span><h2>Explore the latest collections</h2><p>Find useful digital products and choose your next favourite.</p></div><div className="offer-side"><a href="#collection">Fresh finds <ChevronRight size={16}/></a><a href="#collection">New drops <ChevronRight size={16}/></a></div></section>
-    <section className="catalog-heading" id="collection"><span className="eyebrow">THE COLLECTION</span><h1>Find your next <em>favourite.</em></h1></section>
+    {featuredPromotion&&promotionProduct&&<section className={"live-promotion shop-promotion "+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion"><div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"LIMITED-TIME PROMOTION":"COMING SOON"}</span><h2>{featuredPromotion.title}</h2><p>{promotionProduct.name}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>beginCheckout(promotionProduct)}>{livePromotion?"Shop promotion":"Preview featured product"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"PROMOTION ENDS IN":"PROMOTION STARTS IN"}</small><strong>{promotionHours}:{promotionMinutes}:{promotionSeconds}</strong><span>HOURS&nbsp;&nbsp; MIN&nbsp;&nbsp; SEC</span></div></section>}
+    <section className="offer-banner"><div><span className="offer-kicker"><i/> THE BEST SELLER EDIT</span><h2>Explore the latest collections</h2><p>Find useful digital products and choose your next favourite.</p></div><div className="offer-side"><span>FRESH FINDS</span><strong>NEW<br/>DROPS</strong></div></section>
+    <section className="catalog-heading"><span className="eyebrow">THE COLLECTION</span><h1>Find your next <em>favourite.</em></h1></section>
     <div className="catalog-search-wrap"><label htmlFor="catalog-search">Search collections</label><div className="catalog-search"><input id="catalog-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search collections..."/><Search size={21}/></div></div>
-    <div className="catalog-filter-wrap"><div className="catalog-filters">{filters.map(f=><button key={f} type="button" className={filter===f?'selected':''} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div></div>
-    <div className="catalog-results"><span>{shown.length} products</span><span className="catalog-curated-label">Curated digital collections</span></div>
-    {shown.length ? <div className="catalog-grid" id="catalog-grid">{shown.map(p=><ProductCard key={p.id} p={p} onPreview={setPreview} onBuy={beginCheckout}/>)}</div> : <div className="empty-state"><Search size={25}/><h3>No products found</h3><p>Try another search or choose a different collection.</p><button className="quiet-link" onClick={()=>{setQuery('');setFilter('All collections')}}>Clear filters <ArrowRight size={15}/></button></div>}
+    <div className="catalog-filters">{filters.map(f=><button key={f} className={filter===f?'selected':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
+    <div className="catalog-results"><span>{shown.length} products</span><span>Curated digital collections</span></div>
+    {shown.length ? <div className="catalog-grid">{shown.map(p=><ProductCard key={p.id} p={p} onPreview={setPreview} onBuy={beginCheckout}/>)}</div> : <div className="empty-state"><Search size={25}/><h3>No products found</h3><p>Try another search or choose a different collection.</p><button className="quiet-link" onClick={()=>{setQuery('');setFilter('All collections')}}>Clear filters <ArrowRight size={15}/></button></div>}
   </main><Footer/><PreviewModal product={preview} close={()=>setPreview(null)} onBuy={beginCheckout}/><PaymentChoiceModal product={checkout} close={closeCheckout} onSelect={completeOrder}/></>
 }
 function ProductDetail() {
