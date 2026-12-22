@@ -1,3 +1,4 @@
+// Trigger fresh Vercel build after Supabase environment configuration
 import React, { useMemo, useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { createRoot } from 'react-dom/client'
