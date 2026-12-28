@@ -592,3 +592,10 @@ body{background:#f8f1e5;color:#241d18}
  .catalog-actions button{min-height:57px;border-radius:14px;font-size:9px}
  .catalog-actions .buy-button small{font-size:9px}
 }
+
+.promotion-selection-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px;padding:13px 15px;border:1px solid #e7ddcf;border-radius:14px;background:#fffaf2}
+.promotion-selection-heading div{display:grid;gap:4px}
+.promotion-selection-heading span{font-size:8px;font-weight:800;letter-spacing:.16em;color:#9b5a3d}
+.promotion-selection-heading strong{font:700 14px 'DM Sans',sans-serif;color:#251e18}
+.promotion-selection-heading button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#08786b;font-size:10px;font-weight:700;white-space:nowrap}
+@media(max-width:650px){.promotion-selection-heading{padding:11px 12px}.promotion-selection-heading strong{font-size:12px}.promotion-selection-heading button{font-size:9px}}
