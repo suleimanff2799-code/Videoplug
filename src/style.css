@@ -554,3 +554,15 @@ body{background:#f8f1e5;color:#241d18}
  .catalog-actions button{min-height:70px;border-radius:17px;font-size:10px;padding:5px}
  .catalog-actions .buy-button small{font-size:10px}
 }
+
+
+/* Match the reference offer strip, including its countdown when configured */
+.shop-promotion{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:10px 0 28px;padding:24px 25px;border:1px solid #e7cda9;border-radius:23px;background:linear-gradient(110deg,#fff0d6,#ffebcc);box-shadow:0 5px 16px rgba(91,61,31,.035)}
+.shop-promotion .live-promotion-kicker{color:#95603f;font-size:10px;letter-spacing:.18em}
+.shop-promotion h2{margin:12px 0 7px;color:#211b16;font:700 19px 'DM Sans',sans-serif}
+.shop-promotion p{margin:0 0 12px;color:#796b5c;font-size:12px}
+.shop-promotion button{border-radius:20px;background:#08786b;color:#fff}
+.shop-promotion .live-promotion-timer{min-width:190px;padding:0 0 0 18px;border-left:1px solid #e1c59f}
+.shop-promotion .live-promotion-timer small,.shop-promotion .live-promotion-timer span{color:#80684f}
+.shop-promotion .live-promotion-timer strong{color:#211b16;font:700 27px 'DM Sans',sans-serif}
+@media(max-width:650px){.shop-promotion{flex-direction:column;align-items:stretch;padding:20px 17px;gap:14px}.shop-promotion .live-promotion-timer{width:100%;min-width:0;padding:13px 0 0;border-left:0;border-top:1px solid #e1c59f}.shop-promotion .live-promotion-timer strong{font-size:25px}}
