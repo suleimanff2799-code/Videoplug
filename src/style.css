@@ -455,3 +455,21 @@ body{background:#f1eff5;color:#272431}
  .catalog-price{margin:10px 0 11px}
  .catalog-actions button,.catalog-actions a{min-height:42px}
 }
+
+
+/* Further compact storefront product cards */
+.catalog-media{height:195px}
+.catalog-card-body{padding:10px 12px 11px}
+.catalog-description{min-height:40px;-webkit-line-clamp:2}
+.catalog-badges{margin:9px 0}
+.catalog-price{font-size:27px;margin:9px 0 11px}
+.catalog-actions button,.catalog-actions a{min-height:40px}
+@media(max-width:650px){
+ .catalog-media{height:clamp(95px,27vw,125px)}
+ .catalog-card-body{padding:8px 9px 9px}
+ .catalog-card-body h3{min-height:28px}
+ .catalog-description{min-height:39px;-webkit-line-clamp:2}
+ .catalog-badges{margin:7px 0}
+ .catalog-price{font-size:23px;margin:8px 0 9px}
+ .catalog-actions button,.catalog-actions a{min-height:38px}
+}
