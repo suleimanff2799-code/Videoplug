@@ -19,22 +19,21 @@ const categories = ['All collections', 'Creative', 'Photography', 'Business', 'C
 
 function Header() {
   return <header className="site-header catalog-header"><div className="header-inner">
-    <Link to="/" className="wordmark"><span className="brand-name">BESTSELLER</span></Link>
-    <a className="contact-pill" href="#contact"><MessageCircle size={16}/> Contact us <ArrowUpRight size={14}/></a>
+    <Link to="/" className="wordmark"><span className="brand-name">MEDIA ARCHIVE</span></Link>
+    <a className="contact-pill" href="#contact"><MessageCircle size={16}/> DM on Telegram <ArrowUpRight size={14}/></a>
   </div></header>
 }
 function Footer() {
-  return <footer className="footer catalog-footer" id="contact"><div className="footer-top"><div><Link to="/" className="wordmark light"><span className="brand-name">BESTSELLER</span></Link><p>Good finds. Carefully selected.</p></div><div className="footer-links"><a href="mailto:hello@bestseller.store">Email us</a><Link to="/admin/login">Admin</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} BEST SELLER</span><span>Thank you for shopping with us.</span></div></footer>
+  return <footer className="footer catalog-footer" id="contact"><div className="footer-top"><div><Link to="/" className="wordmark light"><span className="brand-name">MEDIA ARCHIVE</span></Link><p>Good finds. Carefully selected.</p></div><div className="footer-links"><a href="mailto:hello@bestseller.store">Email us</a><Link to="/admin/login">Admin</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} BEST SELLER</span><span>Thank you for shopping with us.</span></div></footer>
 }
 function ProductCard({p, onPreview, onBuy}) {
   return <article className="catalog-card">
     <button className="catalog-media" onClick={() => onPreview(p)} aria-label={'Preview '+p.name}>
-      {p.coverType==='video' ? <video src={p.cover} muted playsInline loop autoPlay preload="metadata"/> : <img src={p.cover} alt={p.name}/>}
+      {p.coverType==='video' ? <video src={p.cover} muted playsInline loop autoPlay preload="metadata"/> : <img src={p.cover} alt={p.name}/>}<span className="catalog-media-kicker">DIGITAL COLLECTION</span><strong className="catalog-media-title">{p.name}</strong>
     </button>
     <div className="catalog-card-body">
       <h3>{p.name}</h3><p className="catalog-description">{p.description}</p>
-      <div className="catalog-badges"><span>{p.category}</span><span>{p.size}</span></div>
-      {String(p.fileCount||'').trim() && <div className="catalog-file-count"><span>Number of files</span><b>{String(p.fileCount).trim()}</b></div>}
+      <div className="catalog-badges">{String(p.fileCount||'').trim()&&<span>{String(p.fileCount).trim()} FILES</span>}<span>{p.size}</span></div>
       <div className="catalog-price">{p.promotionDiscount>0&&<del>{money(p.originalPrice,p.currency)}</del>} {money(p.price,p.currency)}</div>
       <div className="catalog-actions"><button className="preview-button" onClick={()=>onPreview(p)}>Preview</button><button className="buy-button" type="button" onClick={()=>onBuy(p)}>Buy now <small>{money(p.price,p.currency)}</small></button></div>
     </div>
@@ -120,7 +119,7 @@ function Catalog() {
   };
   return <><Header/><main className="catalog-page">
     {featuredPromotion&&promotionProducts.length>0&&<section className={"live-promotion shop-promotion "+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion"><div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"LIMITED-TIME PROMOTION":"COMING SOON"}</span><h2>{featuredPromotion.title}</h2><p>{promotionProducts.map(p=>p.name).join(", ")}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>beginCheckout(promotionProduct)}>{livePromotion?"Shop promotion":"Preview featured product"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"PROMOTION ENDS IN":"PROMOTION STARTS IN"}</small><strong>{promotionHours}:{promotionMinutes}:{promotionSeconds}</strong><span>HOURS&nbsp;&nbsp; MIN&nbsp;&nbsp; SEC</span></div></section>}
-    <section className="offer-banner"><div><span className="offer-kicker"><i/> THE BEST SELLER EDIT</span><h2>Explore the latest collections</h2><p>Find useful digital products and choose your next favourite.</p></div><div className="offer-side"><span>FRESH FINDS</span><strong>NEW<br/>DROPS</strong></div></section>
+    <section className="offer-banner"><div><span className="offer-kicker"><i/> LIMITED OFFER</span><h2>Explore the latest collections</h2><p>Explore the collection and choose your favourite.</p></div></section>
     <section className="catalog-heading"><span className="eyebrow">THE COLLECTION</span><h1>Find your next <em>favourite.</em></h1></section>
     <div className="catalog-search-wrap"><label htmlFor="catalog-search">Search collections</label><div className="catalog-search"><input id="catalog-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search collections..."/><Search size={21}/></div></div>
     <div className="catalog-filters">{filters.map(f=><button key={f} className={filter===f?'selected':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
