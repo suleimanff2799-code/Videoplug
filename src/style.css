@@ -39,6 +39,8 @@ body{background:#f5f0e6;color:#29251f}
 .catalog-media:active img{transform:scale(1.025)}
 .catalog-tag{position:absolute;top:11px;left:11px;padding:6px 9px;border-radius:6px;background:#fff8e9;color:#87502f;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .catalog-card-body{padding:14px 15px 15px}
+.catalog-file-count{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 12px;padding:9px 10px;border:1px solid #e8dfd2;border-radius:8px;background:#faf7f1;font-size:11px;color:#766b5d}
+.catalog-file-count b{color:#30291f;font-weight:800;text-align:right}
 .catalog-card-body h3{font:800 16px/1.25 Manrope,sans-serif;margin:0 0 6px;color:#29251f;letter-spacing:-.025em}
 .catalog-description{font-size:11px;line-height:1.55;color:#79736a;margin:0;min-height:49px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .catalog-badges{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
