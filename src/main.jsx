@@ -30,11 +30,11 @@ function ProductCard({p, onPreview, onBuy}) {
   return <article className="catalog-card">
     <button className="catalog-media" onClick={() => onPreview(p)} aria-label={'Preview '+p.name}>
       {p.coverType==='video' ? <video src={p.cover} muted playsInline loop autoPlay preload="metadata"/> : <img src={p.cover} alt={p.name}/>}
-      {p.fileCount && <span className="catalog-tag">{p.fileCount}</span>}
     </button>
     <div className="catalog-card-body">
       <h3>{p.name}</h3><p className="catalog-description">{p.description}</p>
       <div className="catalog-badges"><span>{p.category}</span><span>{p.size}</span></div>
+      {String(p.fileCount||'').trim() && <div className="catalog-file-count"><span>Number of files</span><b>{String(p.fileCount).trim()}</b></div>}
       <div className="catalog-price">{p.promotionDiscount>0&&<del>{money(p.originalPrice,p.currency)}</del>} {money(p.price,p.currency)}</div>
       <div className="catalog-actions"><button className="preview-button" onClick={()=>onPreview(p)}>Preview</button><button className="buy-button" type="button" onClick={()=>onBuy(p)}>Buy now <small>{money(p.price,p.currency)}</small></button></div>
     </div>
