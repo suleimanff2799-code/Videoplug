@@ -66,6 +66,7 @@ function Catalog() {
   const [loading,setLoading] = useState(true);
   const [query,setQuery] = useState('');
   const [filter,setFilter] = useState('All collections');
+  const [selectedPromotion,setSelectedPromotion] = useState(null);
   const [preview,setPreview] = useState(null);
   const [checkout,setCheckout] = useState(null);
   React.useEffect(()=>{
@@ -89,7 +90,8 @@ function Catalog() {
   const filters = ['All collections', ...productCategories];
   const shown = useMemo(() => items.filter(p => {
     const text = (p.name+' '+p.description+' '+(p.category||'')).toLowerCase();
-    return text.includes(query.toLowerCase()) && (filter==='All collections' || (p.category||'').trim()===filter) && p.status!=='draft';
+    const inPromotion=!selectedPromotion||(selectedPromotion.productIds||(selectedPromotion.productId?[selectedPromotion.productId]:[])).map(String).includes(String(p.id));
+    return text.includes(query.toLowerCase()) && (filter==='All collections' || (p.category||'').trim()===filter) && inPromotion && p.status!=='draft';
   }),[items,query,filter]);
   const livePromotion=promotions.find(p=>clock>=new Date(p.startAt||0).getTime()&&clock<new Date(p.endAt||0).getTime());
   const upcomingPromotion=promotions.filter(p=>clock<new Date(p.startAt||0).getTime()&&new Date(p.endAt||0).getTime()>clock).sort((x,y)=>new Date(x.startAt)-new Date(y.startAt))[0];
@@ -118,12 +120,13 @@ function Catalog() {
     }catch{window.alert('The configured contact channel link is invalid.');}
   };
   return <><Header/><main className="catalog-page">
-    {featuredPromotion&&promotionProducts.length>0&&<section className={"live-promotion shop-promotion "+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion"><div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"LIMITED-TIME PROMOTION":"COMING SOON"}</span><h2>{featuredPromotion.title}</h2><p>{promotionProducts.map(p=>p.name).join(", ")}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>beginCheckout(promotionProduct)}>{livePromotion?"Shop promotion":"Preview featured product"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"PROMOTION ENDS IN":"PROMOTION STARTS IN"}</small><strong>{promotionHours}:{promotionMinutes}:{promotionSeconds}</strong><span>HOURS&nbsp;&nbsp; MIN&nbsp;&nbsp; SEC</span></div></section>}
+    {featuredPromotion&&promotionProducts.length>0&&<section className={"live-promotion shop-promotion "+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion"><div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"LIMITED-TIME PROMOTION":"COMING SOON"}</span><h2>{featuredPromotion.title}</h2><p>{promotionProducts.map(p=>p.name).join(", ")}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>{setSelectedPromotion(featuredPromotion);setFilter("All collections");setQuery("");document.querySelector(".catalog-grid")?.scrollIntoView({behavior:"smooth",block:"start"});}}>{livePromotion?"View promotion products":"View upcoming products"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"PROMOTION ENDS IN":"PROMOTION STARTS IN"}</small><strong>{promotionHours}:{promotionMinutes}:{promotionSeconds}</strong><span>HOURS&nbsp;&nbsp; MIN&nbsp;&nbsp; SEC</span></div></section>}
     <section className="offer-banner"><div><span className="offer-kicker"><i/> LIMITED OFFER</span><h2>Explore the latest collections</h2><p>Explore the collection and choose your favourite.</p></div></section>
     <section className="catalog-heading"><span className="eyebrow">THE COLLECTION</span><h1>Find your next <em>favourite.</em></h1></section>
     <div className="catalog-search-wrap"><label htmlFor="catalog-search">Search collections</label><div className="catalog-search"><input id="catalog-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search collections..."/><Search size={21}/></div></div>
     <div className="catalog-filters">{filters.map(f=><button key={f} className={filter===f?'selected':''} onClick={()=>setFilter(f)}>{f}</button>)}</div>
     <div className="catalog-results"><span>{shown.length} products</span><span>Curated digital collections</span></div>
+    {selectedPromotion&&<div className="promotion-selection-heading"><div><span>SELECTED PROMOTION</span><strong>{selectedPromotion.title}</strong></div><button type="button" onClick={()=>setSelectedPromotion(null)}>View all products <X size={14}/></button></div>}
     {loading?<div className="empty-state"><p>Loading the collection…</p></div>:shown.length?<div className="catalog-grid">{shown.map(p=>{const promo=promotions.find(x=>clock>=new Date(x.startAt||0).getTime()&&clock<new Date(x.endAt||0).getTime()&&(x.productIds||(x.productId?[x.productId]:[])).map(String).includes(String(p.id)));const percent=Math.min(100,Math.max(0,Number(promo?.discount)||0));const finalPrice=percent?Number((Number(p.price)*(1-percent/100)).toFixed(2)):Number(p.price);return <ProductCard key={p.id} p={{...p,originalPrice:p.price,price:finalPrice,promotionDiscount:percent}} onPreview={setPreview} onBuy={beginCheckout}/>})}</div>:<div className="empty-state"><Search size={25}/><h3>{query||filter!=='All collections'?'No products found':'The collection is being prepared'}</h3><p>{query||filter!=='All collections'?'Try another search or choose a different collection.':'New digital collections will appear here as soon as they are published.'}</p>{(query||filter!=='All collections')&&<button className="quiet-link" onClick={()=>{setQuery('');setFilter('All collections')}}>Clear filters <ArrowRight size={15}/></button>}</div>}
   </main><Footer/><PreviewModal product={preview} close={()=>setPreview(null)} onBuy={beginCheckout}/><PaymentChoiceModal product={checkout} close={closeCheckout} onSelect={completeOrder} methods={paymentMethods}/></>;
 }
