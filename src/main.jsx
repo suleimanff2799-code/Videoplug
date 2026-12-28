@@ -19,12 +19,12 @@ const categories = ['All collections', 'Creative', 'Photography', 'Business', 'C
 
 function Header() {
   return <header className="site-header catalog-header"><div className="header-inner">
-    <Link to="/" className="wordmark"><span className="brand-name">MEDIA ARCHIVE</span></Link>
+    <Link to="/" className="wordmark"><span className="brand-name">BEST SELLER</span></Link>
     <a className="contact-pill" href="#contact"><MessageCircle size={16}/> DM on Telegram <ArrowUpRight size={14}/></a>
   </div></header>
 }
 function Footer() {
-  return <footer className="footer catalog-footer" id="contact"><div className="footer-top"><div><Link to="/" className="wordmark light"><span className="brand-name">MEDIA ARCHIVE</span></Link><p>Good finds. Carefully selected.</p></div><div className="footer-links"><a href="mailto:hello@bestseller.store">Email us</a><Link to="/admin/login">Admin</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} BEST SELLER</span><span>Thank you for shopping with us.</span></div></footer>
+  return <footer className="footer catalog-footer" id="contact"><div className="footer-top"><div><Link to="/" className="wordmark light"><span className="brand-name">BEST SELLER</span></Link><p>Good finds. Carefully selected.</p></div><div className="footer-links"><a href="mailto:hello@bestseller.store">Email us</a><Link to="/admin/login">Admin</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} BEST SELLER</span><span>Thank you for shopping with us.</span></div></footer>
 }
 function ProductCard({p, onPreview, onBuy}) {
   return <article className="catalog-card">
