@@ -440,3 +440,18 @@ body{background:#f1eff5;color:#272431}
 .promo-product-option span{overflow-wrap:anywhere}
 .promo-product-picker>small{color:#8b7b6b;font-size:10px}
 @media(max-width:640px){.promo-product-options,.promotion-selected-products{grid-template-columns:1fr}}
+
+
+/* Slightly shorter storefront product cards */
+.catalog-media{height:220px}
+.catalog-card-body{padding:12px 14px 13px}
+.catalog-description{min-height:45px}
+.catalog-price{margin:12px 0 14px}
+.catalog-actions button,.catalog-actions a{min-height:44px}
+@media(max-width:650px){
+ .catalog-media{height:clamp(105px,31vw,145px)}
+ .catalog-card-body{padding:9px 10px 10px}
+ .catalog-description{min-height:48px}
+ .catalog-price{margin:10px 0 11px}
+ .catalog-actions button,.catalog-actions a{min-height:42px}
+}
