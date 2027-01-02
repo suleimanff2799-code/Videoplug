@@ -67,25 +67,36 @@ function PaymentChoiceModal({product, close, onSelect, methods}) {
   </div>
 }
 function StoreActivity({products=[]}) {
-  const names=['Sarah J.','Michael R.','Amanda T.','David K.','Grace O.','Daniel M.','Faith A.','James P.'];
-  const [index,setIndex]=useState(0);
+  const names=[
+    'Sarah J.','Michael R.','Amanda T.','David K.','Grace O.','Daniel M.','Faith A.','James P.',
+    'Olivia B.','Noah C.','Ava M.','Liam W.','Chloe D.','Ethan S.','Mia R.','Lucas A.',
+    'Zara H.','Isaac O.','Ella P.','Mason T.','Amara K.','Caleb N.','Sophia L.','Nathan E.',
+    'Isabella G.','Samuel I.','Hannah F.','Jayden U.','Naomi V.','Benjamin Y.','Leah Z.','Aaron B.',
+    'Victoria C.','Gabriel D.','Ruby S.','Daniela M.','Adrian J.','Esther O.'
+  ];
+  const [nameIndex,setNameIndex]=useState(()=>Math.floor(Math.random()*names.length));
+  const [productIndex,setProductIndex]=useState(0);
   const [visible,setVisible]=useState(false);
   const available=products.filter(p=>p&&p.name&&p.status!=='draft');
   React.useEffect(()=>{
     if(!available.length){setVisible(false);return}
     let showTimer,hideTimer;
+    const randomIndex=(length,current)=>length<2?0:(current+1+Math.floor(Math.random()*(length-1)))%length;
+    setNameIndex(Math.floor(Math.random()*names.length));
+    setProductIndex(Math.floor(Math.random()*available.length));
     const show=()=>{setVisible(true);hideTimer=setTimeout(()=>setVisible(false),5200)};
     showTimer=setTimeout(show,1800);
     const cycle=setInterval(()=>{
       setVisible(false);
-      setIndex(current=>(current+1)%Math.max(available.length*names.length,1));
+      setNameIndex(current=>randomIndex(names.length,current));
+      setProductIndex(current=>randomIndex(available.length,current));
       showTimer=setTimeout(show,450);
     },8200);
     return()=>{clearTimeout(showTimer);clearTimeout(hideTimer);clearInterval(cycle)};
   },[available.length]);
   if(!available.length)return null;
-  const product=available[index%available.length];
-  const customer=names[index%names.length];
+  const product=available[productIndex%available.length];
+  const customer=names[nameIndex];
   return <div className={'store-activity-toast'+(visible?' is-visible':'')} aria-live="polite" aria-atomic="true">
     <div className="store-activity-avatar">{customer.charAt(0)}</div>
     <div className="store-activity-copy"><strong>{customer}</strong><span>just ordered</span><b>{product.name}</b><small>Just now · Demo activity</small></div>
