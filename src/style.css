@@ -599,3 +599,51 @@ body{background:#f8f1e5;color:#241d18}
 .promotion-selection-heading strong{font:700 14px 'DM Sans',sans-serif;color:#251e18}
 .promotion-selection-heading button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#08786b;font-size:10px;font-weight:700;white-space:nowrap}
 @media(max-width:650px){.promotion-selection-heading{padding:11px 12px}.promotion-selection-heading strong{font-size:12px}.promotion-selection-heading button{font-size:9px}}
+
+
+/* BEST SELLER footer refresh — preserve the existing warm storefront palette */
+.catalog-footer{margin-top:0;padding:52px max(30px,calc((100vw - 1380px)/2)) 22px;background:#211e1a;color:#f8f1e5;border-radius:28px 28px 0 0}
+.catalog-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr .8fr;gap:34px;padding-bottom:38px}
+.catalog-footer-brand .brand-name{color:#d98a62}
+.catalog-footer-brand p{max-width:290px;margin:15px 0 0;color:#bdb3a6;font-size:13px;line-height:1.75}
+.catalog-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.catalog-footer-column>span{margin-bottom:5px;color:#d98a62;font-size:10px;font-weight:800;letter-spacing:.18em}
+.catalog-footer-column a{color:#c9c0b5;font-size:12px;text-decoration:none;transition:color .2s}
+.catalog-footer-column a:hover{color:#fff}
+.catalog-footer .footer-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:19px;border-top:1px solid #ffffff20;color:#a99f93;font-size:10px}
+
+/* Single-product promotion gets a featured editorial layout and its own visible timer */
+.shop-promotion.promotion-single{display:grid;grid-template-columns:minmax(180px,.9fr) minmax(0,1.45fr) minmax(175px,.75fr);align-items:center;gap:25px;padding:25px 27px}
+.promotion-feature-media{height:190px;overflow:hidden;border-radius:16px;background:#e6d8c5}
+.promotion-feature-media img,.promotion-feature-media video{display:block;width:100%;height:100%;object-fit:cover}
+.promotion-single .live-promotion-copy h2{font-size:clamp(22px,3vw,34px);line-height:1.12;letter-spacing:-.04em}
+.promotion-single .live-promotion-copy p{line-height:1.6}
+.promotion-single .live-promotion-timer{min-width:0;padding-left:20px}
+.promotion-single .live-promotion-timer strong{font-size:clamp(25px,3vw,34px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.promotion-multiple .promotion-feature-media{display:none}
+
+/* Floating demo order activity, independent of the footer */
+.store-activity-toast{position:fixed;z-index:55;left:20px;bottom:22px;display:flex;align-items:center;gap:13px;width:min(390px,calc(100vw - 32px));padding:14px 16px;border:1px solid #e7dfd2;border-radius:20px;background:#fffdf8;color:#29251f;box-shadow:0 15px 45px #21170f25;opacity:0;transform:translateY(22px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.store-activity-toast.is-visible{opacity:1;transform:translateY(0)}
+.store-activity-avatar{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:#126b60;color:#fff;font:700 22px Georgia,serif}
+.store-activity-copy{display:grid;gap:2px;min-width:0;flex:1}
+.store-activity-copy strong{font-size:14px}
+.store-activity-copy span{color:#77736d;font-size:12px}
+.store-activity-copy b{overflow:hidden;color:#a74724;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.store-activity-copy small{margin-top:2px;color:#91877b;font-size:10px}
+.store-activity-check{display:grid;place-items:center;flex:0 0 39px;width:39px;height:34px;border-radius:10px;background:#20b96a;color:#fff}
+@media(max-width:760px){
+ .catalog-footer{padding:37px 21px 20px;border-radius:23px 23px 0 0}
+ .catalog-footer-main{grid-template-columns:1fr 1fr;gap:28px 18px;padding-bottom:29px}
+ .catalog-footer-brand{grid-column:1/-1}
+ .catalog-footer-brand p{font-size:12px}
+ .catalog-footer-column{gap:11px}
+ .catalog-footer-column a{font-size:11px}
+ .catalog-footer .footer-bottom{flex-direction:column;gap:8px;font-size:9px}
+ .shop-promotion.promotion-single{grid-template-columns:1fr;gap:16px;padding:18px}
+ .promotion-feature-media{height:clamp(170px,48vw,260px)}
+ .promotion-single .live-promotion-timer{padding:13px 0 0;border-top:1px solid #e1c59f;border-left:0}
+ .promotion-single .live-promotion-timer strong{font-size:28px}
+ .store-activity-toast{left:12px;bottom:14px;width:min(370px,calc(100vw - 24px));padding:12px 13px;border-radius:17px}
+ .store-activity-avatar{flex-basis:43px;width:43px;height:43px}
+}
