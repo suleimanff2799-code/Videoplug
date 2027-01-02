@@ -24,7 +24,15 @@ function Header() {
   </div></header>
 }
 function Footer() {
-  return <footer className="footer catalog-footer" id="contact"><div className="footer-top"><div><Link to="/" className="wordmark light"><span className="brand-name">BEST SELLER</span></Link><p>Good finds. Carefully selected.</p></div><div className="footer-links"><a href="mailto:hello@bestseller.store">Email us</a><Link to="/admin/login">Admin</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} BEST SELLER</span><span>Thank you for shopping with us.</span></div></footer>
+  return <footer className="footer catalog-footer" id="contact">
+    <div className="catalog-footer-main">
+      <div className="catalog-footer-brand"><Link to="/" className="wordmark light"><span className="brand-name">BEST SELLER</span></Link><p>Good finds. Carefully selected. Digital collections chosen with care.</p></div>
+      <div className="catalog-footer-column"><span>SHOP</span><Link to="/shop">Browse collections</Link><Link to="/shop">Featured products</Link></div>
+      <div className="catalog-footer-column"><span>SUPPORT</span><a href="mailto:hello@bestseller.store">Customer support</a><a href="mailto:hello@bestseller.store?subject=Terms%20and%20License">Terms &amp; License</a><a href="mailto:hello@bestseller.store?subject=Privacy%20Policy">Privacy Policy</a></div>
+      <div className="catalog-footer-column"><span>CONTACT</span><a href="mailto:hello@bestseller.store">Email us</a><Link to="/admin/login">Admin</Link></div>
+    </div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} BEST SELLER. All rights reserved.</span><span>Thank you for shopping with us.</span></div>
+  </footer>
 }
 function ProductCard({p, onPreview, onBuy}) {
   return <article className="catalog-card">
