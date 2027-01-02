@@ -66,6 +66,33 @@ function PaymentChoiceModal({product, close, onSelect, methods}) {
     </section>
   </div>
 }
+function StoreActivity({products=[]}) {
+  const names=['Sarah J.','Michael R.','Amanda T.','David K.','Grace O.','Daniel M.','Faith A.','James P.'];
+  const [index,setIndex]=useState(0);
+  const [visible,setVisible]=useState(false);
+  const available=products.filter(p=>p&&p.name&&p.status!=='draft');
+  React.useEffect(()=>{
+    if(!available.length){setVisible(false);return}
+    let showTimer,hideTimer;
+    const show=()=>{setVisible(true);hideTimer=setTimeout(()=>setVisible(false),5200)};
+    showTimer=setTimeout(show,1800);
+    const cycle=setInterval(()=>{
+      setVisible(false);
+      setIndex(current=>(current+1)%Math.max(available.length*names.length,1));
+      showTimer=setTimeout(show,450);
+    },8200);
+    return()=>{clearTimeout(showTimer);clearTimeout(hideTimer);clearInterval(cycle)};
+  },[available.length]);
+  if(!available.length)return null;
+  const product=available[index%available.length];
+  const customer=names[Math.floor(index/available.length)%names.length];
+  return <div className={'store-activity-toast'+(visible?' is-visible':'')} aria-live="polite" aria-atomic="true">
+    <div className="store-activity-avatar">{customer.charAt(0)}</div>
+    <div className="store-activity-copy"><strong>{customer}</strong><span>just ordered</span><b>{product.name}</b><small>Just now · Demo activity</small></div>
+    <span className="store-activity-check" aria-hidden="true"><Check size={19}/></span>
+  </div>;
+}
+
 function Catalog() {
   const [items,setItems] = useState([]);
   const [promotions,setPromotions] = useState([]);
@@ -128,7 +155,9 @@ function Catalog() {
     }catch{window.alert('The configured contact channel link is invalid.');}
   };
   return <><Header/><main className="catalog-page">
-    {featuredPromotion&&promotionProducts.length>0&&<section className={"live-promotion shop-promotion "+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion"><div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"LIMITED-TIME PROMOTION":"COMING SOON"}</span><h2>{featuredPromotion.title}</h2><p>{promotionProducts.map(p=>p.name).join(", ")}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>{setSelectedPromotion(featuredPromotion);setFilter("All collections");setQuery("");document.querySelector(".catalog-grid")?.scrollIntoView({behavior:"smooth",block:"start"});}}>{livePromotion?"View promotion products":"View upcoming products"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"PROMOTION ENDS IN":"PROMOTION STARTS IN"}</small><strong>{promotionHours}:{promotionMinutes}:{promotionSeconds}</strong><span>HOURS&nbsp;&nbsp; MIN&nbsp;&nbsp; SEC</span></div></section>}
+    {featuredPromotion&&promotionProducts.length>0&&<section className={"live-promotion shop-promotion "+(promotionProducts.length===1?"promotion-single ":"promotion-multiple ")+(livePromotion?"promotion-active":"promotion-waiting")} aria-label="Featured store promotion">
+      {promotionProducts.length===1&&<div className="promotion-feature-media">{promotionProduct.coverType==='video'?<video src={promotionProduct.cover} muted playsInline loop autoPlay preload="metadata"/>:<img src={promotionProduct.cover} alt={promotionProduct.name}/>}</div>}
+      <div className="live-promotion-copy"><span className="live-promotion-kicker">{livePromotion?"LIMITED-TIME PROMOTION":"COMING SOON"}</span><h2>{promotionProducts.length===1?promotionProduct.name:featuredPromotion.title}</h2><p>{promotionProducts.length===1?featuredPromotion.title+" · ":""}{promotionProducts.length>1?promotionProducts.map(p=>p.name).join(", "):""}{featuredPromotion.discount?" · "+featuredPromotion.discount+"% off":""}{featuredPromotion.code?" · Use code "+featuredPromotion.code:""}</p><button onClick={()=>{setSelectedPromotion(featuredPromotion);setFilter("All collections");setQuery("");document.querySelector(".catalog-grid")?.scrollIntoView({behavior:"smooth",block:"start"});}}>{livePromotion?"View promotion products":"View upcoming products"} <ArrowRight size={16}/></button></div><div className="live-promotion-timer"><small>{livePromotion?"PROMOTION ENDS IN":"PROMOTION STARTS IN"}</small><strong>{promotionHours}:{promotionMinutes}:{promotionSeconds}</strong><span>HOURS&nbsp;&nbsp; MIN&nbsp;&nbsp; SEC</span></div></section>}
     <section className="offer-banner"><div><span className="offer-kicker"><i/> LIMITED OFFER</span><h2>Explore the latest collections</h2><p>Explore the collection and choose your favourite.</p></div></section>
     <section className="catalog-heading"><span className="eyebrow">THE COLLECTION</span><h1>Find your next <em>favourite.</em></h1></section>
     <div className="catalog-search-wrap"><label htmlFor="catalog-search">Search collections</label><div className="catalog-search"><input id="catalog-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search collections..."/><Search size={21}/></div></div>
@@ -136,14 +165,14 @@ function Catalog() {
     <div className="catalog-results"><span>{shown.length} products</span><span>Curated digital collections</span></div>
     {selectedPromotion&&<div className="promotion-selection-heading"><div><span>SELECTED PROMOTION</span><strong>{selectedPromotion.title}</strong></div><button type="button" onClick={()=>setSelectedPromotion(null)}>View all products <X size={14}/></button></div>}
     {loading?<div className="empty-state"><p>Loading the collection…</p></div>:shown.length?<div className="catalog-grid">{shown.map(p=>{const promo=promotions.find(x=>clock>=new Date(x.startAt||0).getTime()&&clock<new Date(x.endAt||0).getTime()&&(x.productIds||(x.productId?[x.productId]:[])).map(String).includes(String(p.id)));const percent=Math.min(100,Math.max(0,Number(promo?.discount)||0));const finalPrice=percent?Number((Number(p.price)*(1-percent/100)).toFixed(2)):Number(p.price);return <ProductCard key={p.id} p={{...p,originalPrice:p.price,price:finalPrice,promotionDiscount:percent}} onPreview={setPreview} onBuy={beginCheckout}/>})}</div>:<div className="empty-state"><Search size={25}/><h3>{query||filter!=='All collections'?'No products found':'The collection is being prepared'}</h3><p>{query||filter!=='All collections'?'Try another search or choose a different collection.':'New digital collections will appear here as soon as they are published.'}</p>{(query||filter!=='All collections')&&<button className="quiet-link" onClick={()=>{setQuery('');setFilter('All collections')}}>Clear filters <ArrowRight size={15}/></button>}</div>}
-  </main><Footer/><PreviewModal product={preview} close={()=>setPreview(null)} onBuy={beginCheckout}/><PaymentChoiceModal product={checkout} close={closeCheckout} onSelect={completeOrder} methods={paymentMethods}/></>;
+  </main><Footer/><StoreActivity products={items}/><PreviewModal product={preview} close={()=>setPreview(null)} onBuy={beginCheckout}/><PaymentChoiceModal product={checkout} close={closeCheckout} onSelect={completeOrder} methods={paymentMethods}/></>;
 }
 function ProductDetail() {
  const {id}=useParams(),[items,setItems]=useState([]),[methods,setMethods]=useState([]),[channels,setChannels]=useState([]),[promotions,setPromotions]=useState([]),[loading,setLoading]=useState(true),[method,setMethod]=useState(''),[notice,setNotice]=useState('')
  React.useEffect(()=>{let alive=true;supabase.from('storefront_config').select('data').eq('id',1).maybeSingle().then(({data,error})=>{if(!alive)return;const config=data?.data||{};setItems(Array.isArray(config.products)?config.products:[]);setPromotions(Array.isArray(config.promos)?config.promos:[]);setMethods(Array.isArray(config.payments)?config.payments.filter(x=>paymentVisuals[x]):[]);setChannels(Array.isArray(config.channels)?config.channels.filter(c=>c&&c.enabled!==false&&c.url):[]);if(error)setNotice('Unable to load this product right now.');setLoading(false)});return()=>{alive=false}},[])
  const baseProduct=items.find(x=>String(x.id)===String(id));const activeProductPromo=promotions.find(x=>Date.now()>=new Date(x.startAt||0).getTime()&&Date.now()<new Date(x.endAt||0).getTime()&&(x.productIds||(x.productId?[x.productId]:[])).map(String).includes(String(id)));const productDiscount=Math.min(100,Math.max(0,Number(activeProductPromo?.discount)||0));const p=baseProduct?{...baseProduct,originalPrice:baseProduct.price,price:productDiscount?Number((Number(baseProduct.price)*(1-productDiscount/100)).toFixed(2)):baseProduct.price,promotionDiscount:productDiscount}:null
  React.useEffect(()=>{if(!method&&methods.length)setMethod(methods[0])},[methods,method])
- if(loading)return <><Header/><main className="detail-page"><div className="empty-state">Loading product…</div></main><Footer/></>
+ if(loading)return <><Header/><main className="detail-page"><div className="empty-state">Loading product…</div></main><Footer/><StoreActivity products={items}/></>
  if(!p)return <><Header/><div className="empty-state"><h2>Product not found</h2><Link to="/shop">Back to shop</Link></div><Footer/></>
  const buy=async()=>{if(!methods.includes(method)){setNotice('No payment methods are currently enabled. Please contact the store.');return}const message='Hello! I would like to purchase "'+p.name+'" for '+money(p.price,p.currency)+'. Preferred payment method: '+method+'. Please send me the instructions to complete my order.';const reference='BS-'+Date.now().toString(36).toUpperCase();const {error}=await supabase.from('orders').insert({reference,product_name:p.name,payment_method:method,amount:Number(p.price),status:'Pending'});if(error){setNotice('We could not record your order enquiry. Please try again.');return}const channel=[...channels].reverse().find(c=>{try{const host=new URL(c.url).hostname.toLowerCase().replace(/^www[.]/,'');return host==='t.me'||host==='telegram.me'||host==='wa.me'||host.endsWith('whatsapp.com')}catch{return false}});if(!channel){setNotice('Your enquiry was saved, but the store has not configured an active Telegram or WhatsApp channel.');return}try{const url=new URL(channel.url),host=url.hostname.toLowerCase().replace(/^www[.]/,'');if(host==='t.me'||host==='telegram.me'){const username=url.pathname.split('/').filter(Boolean)[0];if(!username)throw new Error();const telegram=new URL('https://t.me/'+encodeURIComponent(username));telegram.searchParams.set('text',message);window.location.assign(telegram.toString())}else if(host==='wa.me'||host.endsWith('whatsapp.com')){url.searchParams.set('text',message);window.location.assign(url.toString())}}catch{setNotice('The store contact link is invalid. Please contact the store directly.')}}
  return <><Header/><main className="detail-page"><Link to="/shop" className="back-link">← Back to collection</Link><div className="detail-layout"><div className="detail-image">{p.previewType==='video'?<video src={p.preview} poster={p.coverType==='image'?p.cover:undefined} controls playsInline preload="metadata"/>:<img src={p.preview} alt={p.name+' preview'}/>}<span>PRODUCT PREVIEW</span></div><div className="detail-copy"><span className="eyebrow">{p.category} / DIGITAL COLLECTION</span><h1>{p.name}</h1><p>{p.description}</p><div className="detail-size"><span>Content size</span><b>{p.size}</b></div>{p.fileCount&&<div className="detail-size"><span>Number of files</span><b>{p.fileCount}</b></div>}<div className="detail-price">{p.promotionDiscount>0&&<del>{money(p.originalPrice,p.currency)}</del>} {money(p.price,p.currency)}</div><label className="field-label" htmlFor="detail-payment">Choose an enabled payment method</label><select id="detail-payment" className="detail-select" value={method} onChange={e=>setMethod(e.target.value)} disabled={!methods.length}>{methods.map(m=><option key={m} value={m}>{m==='Master card'?'Mastercard':m}</option>)}</select><button className="button button-dark full" onClick={buy} disabled={!methods.length}>Continue to order <ArrowRight size={17}/></button><div className="secure-note"><ShieldCheck size={17}/> Your order enquiry is recorded securely. No account needed.</div>{notice&&<p className="notice" role="status">{notice}</p>}</div></div></main><Footer/></>
