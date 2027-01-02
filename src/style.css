@@ -674,3 +674,13 @@ body{background:#f8f1e5;color:#241d18}
  .store-activity-copy small{font-size:8px}
  .store-activity-check{flex-basis:27px;width:27px;height:25px}
 }
+/* Actions and pricing on the single featured promotion */
+.promotion-feature-price{display:flex;align-items:baseline;gap:10px;margin:12px 0 15px}
+.promotion-feature-price del{color:#968574;font-size:13px}
+.promotion-feature-price strong{color:#08786b;font:700 27px Georgia,serif}
+.promotion-feature-actions{display:flex;flex-wrap:wrap;gap:9px}
+.promotion-feature-actions button{min-height:43px;padding:0 17px;border-radius:13px;font-size:11px;font-weight:800}
+.promotion-feature-actions .preview-button{border:1px solid #e1d5c6;background:#f5ede2;color:#30271e}
+.promotion-feature-actions .buy-button{border:1px solid #08786b;background:#08786b;color:#fff}
+.promotion-feature-actions .buy-button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){.promotion-feature-price strong{font-size:25px}.promotion-feature-actions button{flex:1}}
