@@ -647,3 +647,30 @@ body{background:#f8f1e5;color:#241d18}
  .store-activity-toast{left:12px;bottom:14px;width:min(370px,calc(100vw - 24px));padding:12px 13px;border-radius:17px}
  .store-activity-avatar{flex-basis:43px;width:43px;height:43px}
 }
+
+/* Compact, unobtrusive purchase toast */
+.store-activity-toast{
+  left:14px;
+  bottom:14px;
+  width:min(292px,calc(100vw - 28px));
+  gap:9px;
+  padding:10px 11px;
+  border-radius:14px;
+  box-shadow:0 8px 26px #21170f1c;
+}
+.store-activity-avatar{flex-basis:36px;width:36px;height:36px;font-size:17px}
+.store-activity-copy{gap:1px}
+.store-activity-copy strong{font-size:12px}
+.store-activity-copy span{font-size:10px}
+.store-activity-copy b{font-size:11px}
+.store-activity-copy small{font-size:9px}
+.store-activity-check{flex-basis:29px;width:29px;height:27px;border-radius:8px}
+.store-activity-check svg{width:15px;height:15px}
+@media(max-width:760px){
+ .store-activity-toast{left:10px;bottom:10px;width:min(270px,calc(100vw - 20px));padding:9px 10px;gap:8px}
+ .store-activity-avatar{flex-basis:33px;width:33px;height:33px;font-size:15px}
+ .store-activity-copy strong{font-size:11px}
+ .store-activity-copy span,.store-activity-copy b{font-size:10px}
+ .store-activity-copy small{font-size:8px}
+ .store-activity-check{flex-basis:27px;width:27px;height:25px}
+}
