@@ -85,7 +85,7 @@ function StoreActivity({products=[]}) {
   },[available.length]);
   if(!available.length)return null;
   const product=available[index%available.length];
-  const customer=names[Math.floor(index/available.length)%names.length];
+  const customer=names[index%names.length];
   return <div className={'store-activity-toast'+(visible?' is-visible':'')} aria-live="polite" aria-atomic="true">
     <div className="store-activity-avatar">{customer.charAt(0)}</div>
     <div className="store-activity-copy"><strong>{customer}</strong><span>just ordered</span><b>{product.name}</b><small>Just now · Demo activity</small></div>
